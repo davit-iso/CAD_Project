@@ -31,15 +31,15 @@ json LineAction::execute(const json& data) {
         };
     }
 
-    if (operation == "get_length_2p") {
+    // if (operation == "get_length_2p") {
 
-        Point p1 = data.at("p1").get<Point>();
-        Point p2 = data.at("p2").get<Point>();
+    //     Point p1 = data.at("p1").get<Point>();
+    //     Point p2 = data.at("p2").get<Point>();
 
-        return {
-            {"length", line.get_lenght_2p(p1, p2)}
-        };
-    }
+    //     return {
+    //         {"length", line.get_lenght_2p(p1, p2)}
+    //     };
+    // }
 
     if (operation == "get_id") {
         return {
@@ -47,14 +47,14 @@ json LineAction::execute(const json& data) {
         };
     }
 
-    if (operation == "is_parallel") {
+    // if (operation == "is_parallel") {
 
-        Line other = data.at("line").get<Line>();
+    //     Line other = data.at("line").get<Line>();
 
-        return {
-            {"result", line.is_paralel(other)}
-        };
-    }
+    //     return {
+    //         {"result", line.is_paralel(other)}
+    //     };
+    // }
 
     if (operation == "is_point_on_line") {
 
@@ -65,14 +65,14 @@ json LineAction::execute(const json& data) {
         };
     }
 
-    if (operation == "is_uxxahayac") {
+    // if (operation == "is_uxxahayac") {
 
-        Line other = data.at("line").get<Line>();
+    //     Line other = data.at("line").get<Line>();
 
-        return {
-            {"result", line.is_uxxahayac(other)}
-        };
-    }
+    //     return {
+    //         {"result", line.is_uxxahayac(other)}
+    //     };
+    // }
 
     if (operation == "cut_line_coefficients") {
 

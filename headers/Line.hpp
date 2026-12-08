@@ -4,18 +4,17 @@
 #include <cmath>
 #include "Point.hpp"
 
-class Line{
+class Shape;
+
+class Line : public Shape {
 public:
     Line(const Point& p1, const Point& p2);
-    
-
     double get_lenght();
     double get_lenght_2p(const Point& p1, const Point& p2);
-    int get_id() const;
+    long long get_id() const;
     bool is_paralel(const Line& l);
     bool is_point_on_line(const Point& p);
     bool is_uxxahayac(const Line& l);
-    //void cut_line(const Point& p);
     void cut_line(double d1, double d2, double d3, bool flag);
     void extend(double d1, double d2, double d3, bool flag);
     void cut_line(const Point& p, bool flag);
@@ -26,13 +25,11 @@ public:
     Vector3D get_unit_l() const;
     ~Line() = default;
 
-    static int id;
 private:
     Point m_p1;
     Point m_p2;
-    int m_id;
-    
-
+    long long m_id;
+    static long long id;
 };
 
 #endif

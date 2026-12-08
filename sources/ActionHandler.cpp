@@ -1,4 +1,3 @@
-
 #include "ActionHandler.hpp"
 
 void ActionHandler::registerAction(const std::string& name, std::unique_ptr<Action> action){
@@ -13,10 +12,7 @@ void ActionHandler::registerAction(const std::string& name, std::unique_ptr<Acti
     }
 }
 
-json ActionHandler::executeAction(
-    const std::string& name,
-    const json& data
-) {
+json ActionHandler::executeAction(const std::string& name, const json& data){
     auto it = actions.find(name);
 
     if (it == actions.end()) {

@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Line.hpp"
 
-int Line::id = 2000;
+long long Line::id = 2000000001;
 
 Line::Line(const Point& p1, const Point& p2) : m_p1{p1}, m_p2{p2} {
     m_id = id++;
@@ -23,7 +23,7 @@ double Line::get_lenght_2p(const Point& p1, const Point& p2){
     return sqrt(d1*d1 + d2*d2 + d3*d3);
 }
 
-int Line::get_id() const{
+long long Line::get_id() const{
     return m_id;
 }
 
@@ -73,37 +73,6 @@ bool Line::is_point_on_line(const Point& p){
     }
     return false;
 }
-
-// void Line::cut_line(const Point& p){
-//     bool tmp = is_point_on_line(p);
-//     if(tmp){
-//         if((this->get_lenght_2p(m_p1, p) + this->get_lenght_2p(m_p2, p)) > this->get_lenght())
-//         {
-//             return;
-//         }
-//         std::cout << "Select the point for cut(1 or 2), 0 - do nothing" << std::endl;
-//         std::cout << "1 -" <<"\t";
-//         m_p1.get_vector().show_coordinates();
-//         std::cout << "2 -" <<"\t";
-//         m_p2.get_vector().show_coordinates();
-//         int t = -1;
-//         while(t != 0 && t != 1 && t != 2){
-//             std::cin >> t;
-//             if(t != 0 && t != 1 && t != 2){
-//                 std::cout << "Try again!" << std::endl;
-//             }
-//             else{
-//                 if(t == 1){
-//                     m_p1.update(p.get_vector().get_x(), p.get_vector().get_y(), p.get_vector().get_z());
-//                 }
-//                 else if(t == 2){
-//                     m_p2.update(p.get_vector().get_x(), p.get_vector().get_y(), p.get_vector().get_z());
-//                 }
-//                 std::cout << "Done!" << std::endl;
-//             }
-//         }
-//     }
-// }
 
 void Line::cut_line(double d1, double d2, double d3, bool flag){
     Point p(d1, d2, d3);

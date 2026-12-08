@@ -1,4 +1,3 @@
-
 #include "ActionDispatcher.hpp"
 
 #include <exception>
@@ -29,8 +28,7 @@ json ActionDispatcher::dispatch(const json& request) {
         std::string actionName = request["action"];
 
         response["success"] = true;
-        response["result"] =
-            handler.executeAction(actionName, request["data"]);
+        response["result"] = handler.executeAction(actionName, request["data"]);
     }
     catch (const std::exception& e) {
         response["success"] = false;

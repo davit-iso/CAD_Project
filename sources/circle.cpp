@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Circle.hpp"
 
-int Circle::id = 3000;
+long long Circle::id = 4000000001;
 
 Circle::Circle(const Point& p, double r){
     m_center = p;
@@ -19,7 +19,7 @@ double Circle::get_rad() const{
     return m_rad;
 }
 
-int Circle::get_id() const{
+long long Circle::get_id() const{
     return m_id;
 }
 

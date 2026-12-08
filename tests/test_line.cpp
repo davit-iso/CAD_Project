@@ -72,6 +72,12 @@ TEST(LineParallel, t10){
     EXPECT_TRUE(is_parallel_t(l1, l2) == l1.is_paralel(l2));
 }
 
+TEST(LineParallel, t11){
+    Point vec1(0, 0, 0), vec2(0, 0, 0), vec3(1, 1, 1), vec4(0, 0, 0);
+    Line l1(vec1, vec2), l2(vec3, vec4);
+    EXPECT_TRUE(is_parallel_t(l1, l2) == l1.is_paralel(l2));
+}
+
 TEST(LineCuting, t1){
     Point p1(1, 1, 1);
     Point p2(2, 2, 2);

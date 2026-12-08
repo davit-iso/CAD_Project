@@ -2,8 +2,9 @@
 #define POINT_H
 
 #include "Vector3D.hpp"
+#include "Shape.hpp"
 
-class Point{
+class Point : public Shape{
 public:
     Point(double x, double y, double z);
     Point(Vector3D const& vector);
@@ -17,14 +18,11 @@ public:
     bool is_unit();
     void update(double x, double y, double z);
     void update(const Vector3D& vec);
-    // double get_x() const;
-    // double get_y() const;
-    // double get_z() const;
     ~Point() = default;
 
-    static int id;
 private:
     Vector3D m_vector;
+    static int id;
     int m_id;
 };
 

@@ -14,14 +14,8 @@ int main() {
         Line line(p1, p2);
 
         ActionHandler handler;
-        handler.registerAction(
-            "point",
-            std::make_unique<PointAction>(point)
-        );
-        handler.registerAction(
-            "line",
-            std::make_unique<LineAction>(line)
-        );
+        handler.registerAction("point", std::make_unique<PointAction>(point));
+        handler.registerAction("line", std::make_unique<LineAction>(line));
 
         ActionDispatcher dispatcher(handler);
         WebSocketServer server(8080, dispatcher);
@@ -31,6 +25,6 @@ int main() {
         std::cerr << "Fatal server error: " << e.what() << '\n';
         return 1;
     }
-
+    std::cout << "Main function completed successfully." << std::endl;
     return 0;
 }

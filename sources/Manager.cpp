@@ -1,0 +1,27 @@
+#include "Manager.hpp"
+
+Manager::Manager() {};
+
+void Manager::add_plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p) {
+    planes.push_back(std::make_unique<Plane>(center, size, direct1, direct2, cross_p));
+}
+
+Plane* Manager::get_plane(int id) {
+    for (const auto& plane : planes) {
+        if (plane->get_id() == id) {
+            return plane.get();
+        }
+    }
+    return nullptr;
+}
+
+void Manager::remove_plane(int id) {
+    for(auto it = planes.begin(); it != planes.end(); ++it) {
+        if ((*it)->get_id() == id) {
+            planes.erase(it);
+            return;
+        }
+    }
+}
+
+Manager::~Manager() {};
