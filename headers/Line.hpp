@@ -19,7 +19,6 @@ public:
     void extend(double d1, double d2, double d3, bool flag);
     void cut_line(const Point& p, bool flag);
     void extend(const Point& p, bool flag);
-    //void extend(const Point& p);
     Point get_p1() const;
     Point get_p2() const;
     Vector3D get_unit_l() const;

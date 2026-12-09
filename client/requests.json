@@ -1,0 +1,21 @@
+[
+    {
+        "action": "circle",
+        "data": {
+            "operation": "is_point_on_circle",
+            "point": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+            },
+            "circle": {
+                "center": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "radius": 1
+            }
+        }
+    }
+]

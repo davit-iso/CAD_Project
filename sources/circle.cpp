@@ -15,6 +15,10 @@ Circle::Circle(double d1, double d2, double d3, double r){
     m_id = id++;
 }
 
+Point Circle::get_center() const{
+    return m_center;
+}
+
 double Circle::get_rad() const{
     return m_rad;
 }

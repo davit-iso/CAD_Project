@@ -79,7 +79,7 @@ npm start -- ws://host:8080
 WS_URL=ws://host:8080 npm start
 ```
 
-At the prompts, enter an action name (`point` or `line`) and its `data` JSON
+At the prompts, enter an action name (`point`, `line`, or `circle`) and its `data` JSON
 object. For example, enter `line` and then `{"operation":"get_length"}` to get
 the current line length. The client sends requests in this format:
 
@@ -89,3 +89,28 @@ the current line length. The client sends requests in this format:
 
 Responses contain the request `id`, a `success` flag, and either a `result`
 or an `error`. Enter `exit` at the action prompt to disconnect.
+
+### Send requests from a JSON file
+
+For automated requests, edit `client/requests.json`. Each array item contains
+an `action` and its `data` object. From the `client` directory, run:
+
+```sh
+npm run automate
+```
+
+The script sends each request in order, prints its response, and exits with a
+non-zero status if a request fails. To use a different request file or server:
+
+```sh
+npm run automate -- ./other-requests.json ws://host:8080
+```
+
+Alternatively, set `WS_URL` to select the server while using the default
+`requests.json`.
+
+
+##############
+ss -ltnp 'sport = :8080'      checking pid
+kill -KILL (pid)              killing process
+  
