@@ -5,6 +5,7 @@
 
 inline void to_json(json& j, const Circle& c){
     j ={
+        
         {"center", c.get_center()},
         {"radius", c.get_rad()},
         {"id", c.get_id()}

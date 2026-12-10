@@ -52,3 +52,32 @@ double Vector3D::get_lenght() const{
 double Vector3D::round_10(double value){
     return std::round(value * 1e10) / 1e10;
 }
+
+double Vector3D::scalar_product(const Vector3D& other) const {
+    return round_10(m_x * other.get_x() + m_y * other.get_y() + m_z * other.get_z());
+}
+
+bool Vector3D::only_1() const {
+    int count = 0;
+    if(std::abs(m_x) == 1){
+        ++count;
+    }
+        if(std::abs(m_y) == 1){
+        ++count;
+    }
+        if(std::abs(m_y) == 1){
+        ++count;
+    }
+    return count == 1;
+}
+
+Vector3D Vector3D::cross_prod(const Vector3D& other) const{
+    double x = round_10(get_y()*other.get_z() - other.get_y()*get_z());
+    double y = round_10(-1 * (get_x()*other.get_z() - get_z()*other.get_x()));
+    double z = round_10(get_x()*other.get_y() - get_y()*other.get_x());
+    return Vector3D(x, y, z);
+}
+
+Vector3D Vector3D::operator-(){
+    return Vector3D(-m_x, -m_y, -m_z);
+}

@@ -15,7 +15,7 @@ json LineAction::getLineState() const {
     };
 }
 
-json LineAction::execute(const json& data) {
+json LineAction::execute(const json& data){
 
     if (!data.contains("operation") || !data["operation"].is_string()) {
         throw std::invalid_argument(

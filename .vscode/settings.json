@@ -1,3 +1,5 @@
 {
-    "cmake.sourceDirectory": "/home/davis/CAD_Project/tests"
+    "cmake.sourceDirectory": "/home/davis/CAD_Project/tests",
+    "editor.quickSuggestions": true,
+    "editor.inlineSuggest.enabled": false
 }
