@@ -2,9 +2,10 @@
 #define POINT_H
 
 #include "Vector3D.hpp"
-#include "Shape.hpp"
 
-class Point : public Shape{
+class Plane;
+
+class Point {
 public:
     Point(double x, double y, double z);
     Point(Vector3D const& vector);
@@ -22,6 +23,7 @@ public:
 
 private:
     Vector3D m_vector;
+    Plane* parent;
     static int id;
     int m_id;
 };

@@ -5,7 +5,6 @@ PointAction::PointAction(Point& point) : point(point) {}
 
 json PointAction::getPointState() const {
     return {
-        {"id", point.get_id()},
         {"x", point.get_vector().get_x()},
         {"y", point.get_vector().get_y()},
         {"z", point.get_vector().get_z()}
@@ -23,9 +22,7 @@ json PointAction::execute(const json& data) {
     std::string operation = data["operation"];
 
     if (operation == "get_id") {
-        return {
-            {"id", point.get_id()}
-        };
+        return getPointState();
     }
 
     if(operation == "update_by_vector"){

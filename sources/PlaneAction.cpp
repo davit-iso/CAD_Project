@@ -12,7 +12,6 @@ json PlaneAction::getPlaneState() const {
     }
 
     return {
-        {"id", plane->get_id()},
         {"center", plane->get_center()},
         {"size", plane->get_size()},
         {"dir1", plane->get_dir1()},
@@ -34,11 +33,11 @@ json PlaneAction::execute(const json& data) {
             throw std::invalid_argument("Manager is not available");
         }
 
-        Point center = data.at("data").at("center").get<Point>();
-        double size = data.at("data").at("size").get<double>();
-        Vector3D dir1 = data.at("data").at("dir1").get<Vector3D>();
-        Vector3D dir2 = data.at("data").at("dir2").get<Vector3D>();
-        Vector3D cross_product = data.at("data").at("cross_product").get<Vector3D>();
+        Point center = data.at("center").get<Point>();
+        double size = data.at("size").get<double>();
+        Vector3D dir1 = data.at("dir1").get<Vector3D>();
+        Vector3D dir2 = data.at("dir2").get<Vector3D>();
+        Vector3D cross_product = data.at("cross_product").get<Vector3D>();
         /*
         
 

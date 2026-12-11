@@ -18,6 +18,14 @@ make -C build run_tests              # run colored tests
 ./build/server                       # run server (terminal 1)
 ```
 
+For a debug build with symbols and no optimization:
+
+```sh
+cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug --parallel
+./build-debug/server
+```
+
 In another terminal, run the client:
 
 ```sh
@@ -84,11 +92,11 @@ object. For example, enter `line` and then `{"operation":"get_length"}` to get
 the current line length. The client sends requests in this format:
 
 ```json
-{"id":1,"action":"line","data":{"operation":"get_length"}}
+{"action":"line","data":{"operation":"get_length"}}
 ```
 
-Responses contain the request `id`, a `success` flag, and either a `result`
-or an `error`. Enter `exit` at the action prompt to disconnect.
+Responses contain a `success` flag and either a `result` or an `error`.
+Enter `exit` at the action prompt to disconnect.
 
 ### Send requests from a JSON file
 
@@ -111,6 +119,16 @@ Alternatively, set `WS_URL` to select the server while using the default
 
 
 ##############
+Use Ctrl + C for interupting server, after that you can start it again without addition
+
+But if you use Ctrl + Z instead Ctrl + C, you must finish the current process, and start it again
 ss -ltnp 'sport = :8080'      checking pid
 kill -KILL (pid)              killing process
-  
+
+
+
+
+
+
+#################
+

@@ -59,7 +59,6 @@ void WebSocketServer::run() {
                 }
                 catch (const json::parse_error& e) {
                     response = {
-                        {"id", nullptr},
                         {"success", false},
                         {"error", std::string("Invalid JSON: ") + e.what()}
                     };

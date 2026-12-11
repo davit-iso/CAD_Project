@@ -4,7 +4,6 @@ CircleAction::CircleAction(Circle& circle) : circle(circle) {}
 
 json CircleAction::getCircleState() const {
     return {
-        {"id", circle.get_id()},
         {"center", circle.get_center()},
         {"radius", circle.get_rad()}
     };

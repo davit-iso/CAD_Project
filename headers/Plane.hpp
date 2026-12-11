@@ -1,9 +1,11 @@
 #ifndef PLANE_H
 #define PLANE_H
 
-#include "Point.hpp"
+#include <Line.hpp>
+#include <Circle.hpp>
 #include <unordered_map>
 #include <memory>
+#include <vector>
 
 enum PlaneType{
     Front = 1,
@@ -30,7 +32,9 @@ public:
 
 
 private:
-    std::unordered_map<long long, std::shared_ptr<Shape>> objects;
+    std::vector<Point> point_objects;
+    std::vector<Line> line_objects;
+    std::vector<Circle> circle_objects;
     PlaneType m_plane_type;
     Point m_center;
     Vector3D dir1;

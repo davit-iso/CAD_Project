@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/davis/CAD_Project/build-debug/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

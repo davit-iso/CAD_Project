@@ -5,6 +5,9 @@ Vector3D::Vector3D(double x, double y, double z) : m_x{x}, m_y{y}, m_z{z} {}
 Vector3D::Vector3D(){};
 
 Vector3D Vector3D::get_unit(){
+    if(this->get_lenght() == 0){
+        throw std::invalid_argument("Missing or invalid data");
+    }
     return Vector3D(round_10(m_x/this->get_lenght()), round_10(m_y/this->get_lenght()), round_10(m_z/this->get_lenght()));
 }
 
@@ -58,6 +61,9 @@ double Vector3D::scalar_product(const Vector3D& other) const {
 }
 
 bool Vector3D::only_1() const {
+    if((m_x != 0 && std::abs(m_x) != 1) || (m_y != 0 && std::abs(m_y) != 1) || (m_z != 0 && std::abs(m_z) != 1)){
+        return false;
+    }
     int count = 0;
     if(std::abs(m_x) == 1){
         ++count;
@@ -65,7 +71,7 @@ bool Vector3D::only_1() const {
         if(std::abs(m_y) == 1){
         ++count;
     }
-        if(std::abs(m_y) == 1){
+        if(std::abs(m_z) == 1){
         ++count;
     }
     return count == 1;

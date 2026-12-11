@@ -3,9 +3,9 @@
 
 #include "Point.hpp"
 
-class Shape;
+class Plane;
 
-class Circle : public Shape {
+class Circle {
 public:
     Circle(const Point& c, double r);
     Circle(double d1, double d2, double d3, double r);
@@ -17,12 +17,10 @@ public:
     void update(const Point& p, double r);
     void update(double d1, double d2, double d3, double r);
     ~Circle() = default;
-    //Line intersection
-    //point in circle
-    //circle intersection
-    
+
 private:
     Point m_center;
+    Plane* parent;
     double m_rad;
     long long m_id;
     static long long id;

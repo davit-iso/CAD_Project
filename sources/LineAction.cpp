@@ -7,7 +7,6 @@ LineAction::LineAction(Line& line) : line(line) {}
 
 json LineAction::getLineState() const {
     return {
-        {"id", line.get_id()},
         {"p1", line.get_p1()},
         {"p2", line.get_p2()},
         {"length", line.get_lenght()},
@@ -42,9 +41,7 @@ json LineAction::execute(const json& data){
     // }
 
     if (operation == "get_id") {
-        return {
-            {"id", line.get_id()}
-        };
+        return getLineState();
     }
 
     // if (operation == "is_parallel") {

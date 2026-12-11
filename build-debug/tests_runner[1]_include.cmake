@@ -1,0 +1,5 @@
+if(EXISTS "/home/davis/CAD_Project/build-debug/tests_runner[1]_tests.cmake")
+  include("/home/davis/CAD_Project/build-debug/tests_runner[1]_tests.cmake")
+else()
+  add_test(tests_runner_NOT_BUILT tests_runner_NOT_BUILT)
+endif()

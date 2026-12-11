@@ -7,6 +7,9 @@ Manager& Manager::getInstance(){
 
 void Manager::add_plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p) {
     planes.push_back(std::make_unique<Plane>(center, size, direct1, direct2, cross_p));
+    if(!active_plane){
+        active_plane = planes[0].get();
+    }
 }
 
 Plane* Manager::get_plane(long long id) {
@@ -21,8 +24,26 @@ Plane* Manager::get_plane(long long id) {
 void Manager::remove_plane(long long id) {
     for(auto it = planes.begin(); it != planes.end(); ++it) {
         if ((*it)->get_id() == id) {
+            if(planes.size() > 1){
+                if(it == planes.end() - 1){
+                    active_plane = (--it)->get();
+                } else {
+                    active_plane = (planes.end() - 1)->get();
+                }
+            } else {
+                active_plane = nullptr;
+            }
             planes.erase(it);
             return;
         }
     }
 }
+
+Plane* Manager::get_active_plane(){
+    return active_plane;
+}
+
+void Manager::change_active_plane(long long id){
+    active_plane = get_plane(id);
+}
+

@@ -60,7 +60,7 @@ function connect(ws) {
     });
 }
 
-function sendRequest(ws, request, id) {
+function sendRequest(ws, request, requestNumber) {
     return new Promise((resolve, reject) => {
         const cleanup = () => {
             clearTimeout(timer);
@@ -91,24 +91,19 @@ function sendRequest(ws, request, id) {
                 return;
             }
 
-            if (response.id !== id) {
-                fail(new Error(`Expected response id ${id}, received ${response.id}`));
-                return;
-            }
-
             cleanup();
             resolve(response);
         };
 
         const onError = (error) => fail(error);
         const timer = setTimeout(
-            () => fail(new Error(`Request ${id} timed out after ${timeoutMs} ms`)),
+            () => fail(new Error(`Request ${requestNumber} timed out after ${timeoutMs} ms`)),
             timeoutMs
         );
 
         ws.once("message", onMessage);
         ws.once("error", onError);
-        ws.send(JSON.stringify({ ...request, id }), (error) => {
+        ws.send(JSON.stringify(request), (error) => {
             if (error) {
                 fail(error);
             }
@@ -126,9 +121,9 @@ async function main() {
         console.log(`Connected to ${serverUrl}; sending ${requests.length} request(s)`);
 
         for (const [index, request] of requests.entries()) {
-            const id = index + 1;
-            const response = await sendRequest(ws, request, id);
-            console.log(`\nResponse ${id}:`);
+            const requestNumber = index + 1;
+            const response = await sendRequest(ws, request, requestNumber);
+            console.log(`\nResponse ${requestNumber}:`);
             console.log(JSON.stringify(response, null, 4));
 
             if (response.success !== true) {

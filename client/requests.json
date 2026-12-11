@@ -1,54 +1,13 @@
 [
     {
         "action": "plane",
-        "operation": "create_plane",
         "data": {
-            "operation": "create_plane",
-            "dir1": [1, 0, 2],
-            "dir2": [1, -0.5, -0.5],
-            "cross_product": [1, 2.5, -0.5],
-            "data": {
+                "operation": "create_plane",
                 "center": {"x": 0, "y": 0, "z": 0},
                 "size": 10,
                 "dir1": {"x": 1, "y": 0, "z": 2},
                 "dir2": {"x": 1, "y": -0.5, "z": -0.5},
                 "cross_product": {"x": 1, "y": 2.5, "z": -0.5}
-            }
-        }
-    },
-        {
-        "action": "plane",
-        "operation": "create_plane",
-        "data": {
-            "operation": "create_plane",
-            "dir1": [1, 0, 2],
-            "dir2": [1, -0.5, -0.5],
-            "cross_product": [1, 2.5, -0.5],
-            "data": {
-                "center": {"x": 0, "y": 0, "z": 0},
-                "size": 10,
-                "dir1": {"x": 1, "y": 0, "z": 2},
-                "dir2": {"x": 1, "y": -0.5, "z": -0.5},
-                "cross_product": {"x": 1, "y": 2.5, "z": -0.5}
-            }
-        }
-    },
-    {
-        "action": "plane",
-        "operation": "create_plane",
-        "data": {
-            "operation": "create_plane",
-            "dir1": [1, 0, 2],
-            "dir2": [1, -0.5, -0.5],
-            "cross_product": [1, 2.5, -0.5],
-            "data": {
-                "center": {"x": 0, "y": 0, "z": 0},
-                "size": 10,
-                "dir1": {"x": 1, "y": 0, "z": 2},
-                "dir2": {"x": 1, "y": -0.5, "z": -0.5},
-                "cross_product": {"x": 1, "y": 2.5, "z": -0.5}
-            }
         }
     }
 ]
-

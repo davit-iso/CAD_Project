@@ -1,0 +1,7 @@
+/home/davis/CAD_Project/build-debug/CMakeFiles/project_lib.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/server.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/tests_runner.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/run_tests.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/test.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/edit_cache.dir
+/home/davis/CAD_Project/build-debug/CMakeFiles/rebuild_cache.dir

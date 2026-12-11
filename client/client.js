@@ -10,8 +10,6 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
-let requestId = 1;
-
 ws.on("open", () => {
     console.log(`Connected to C++ server at ${serverUrl}`);
 
@@ -59,7 +57,6 @@ function ask() {
                 }
 
                 const request = {
-                    id: requestId++,
                     action: action,
                     data: data
                 };

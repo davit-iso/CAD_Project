@@ -4,9 +4,9 @@
 #include <cmath>
 #include "Point.hpp"
 
-class Shape;
+class Plane;
 
-class Line : public Shape {
+class Line {
 public:
     Line(const Point& p1, const Point& p2);
     double get_lenght();
@@ -28,6 +28,7 @@ private:
     Point m_p1;
     Point m_p2;
     long long m_id;
+    Plane* parent;
     static long long id;
 };
 
