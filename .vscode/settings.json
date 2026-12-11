@@ -1,5 +1,9 @@
 {
     "cmake.sourceDirectory": "/home/davis/CAD_Project/tests",
-    "editor.quickSuggestions": true,
+    "editor.quickSuggestions": {
+        "comments": "on",
+        "strings": "on",
+        "other": "on"
+    },
     "editor.inlineSuggest.enabled": false
 }

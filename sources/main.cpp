@@ -7,7 +7,7 @@
 
 int main() {
     try{
-        Manager manager;
+        Manager& manager = Manager::getInstance();
 
         ActionDispatcher dispatcher(manager);
         WebSocketServer server(8080, dispatcher);
