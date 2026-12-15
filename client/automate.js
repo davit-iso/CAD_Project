@@ -17,17 +17,13 @@ function validateRequests(requests) {
 
     requests.forEach((request, index) => {
         if (
-            request === null ||
-            typeof request !== "object" ||
-            Array.isArray(request) ||
-            typeof request.action !== "string" ||
-            request.action.trim() === "" ||
-            request.data === null ||
-            typeof request.data !== "object" ||
-            Array.isArray(request.data)
+            !Array.isArray(request) ||
+            request.length < 2 ||
+            typeof request[0] !== "number" ||
+            typeof request[1] !== "number"
         ) {
             throw new Error(
-                `Request at index ${index} must contain a non-empty action and an object-valued data field`
+                `Request at index ${index} must be an action array with numeric action and operation values`
             );
         }
     });
