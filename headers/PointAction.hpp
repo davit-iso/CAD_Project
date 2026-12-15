@@ -10,14 +10,18 @@
 
 using json = nlohmann::json;
 
+class Plane;
+
 class PointAction : public Action{
 private:
-    Point& point;
+    Point* point = nullptr;
+    Plane* plane = nullptr;
 
     json getPointState() const;
+    bool checkingPointAction(const json& request, Plane* plane = nullptr);
 
 public:
-    explicit PointAction(Point& point);
-
+    explicit PointAction(Point* point);
+    explicit PointAction(Plane* plane);
     json execute(const json& data) override;
 };

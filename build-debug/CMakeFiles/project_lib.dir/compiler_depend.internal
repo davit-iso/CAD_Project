@@ -16,7 +16,6 @@ CMakeFiles/project_lib.dir/sources/ActionDispatcher.cpp.o
  /home/davis/CAD_Project/headers/Point.hpp
  /home/davis/CAD_Project/headers/PointAction.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -394,7 +393,6 @@ CMakeFiles/project_lib.dir/sources/CircleAction.cpp.o
  /home/davis/CAD_Project/headers/CircleJson.hpp
  /home/davis/CAD_Project/headers/Point.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -772,7 +770,6 @@ CMakeFiles/project_lib.dir/sources/LineAction.cpp.o
  /home/davis/CAD_Project/headers/LineJson.hpp
  /home/davis/CAD_Project/headers/Point.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -1144,13 +1141,16 @@ CMakeFiles/project_lib.dir/sources/LineAction.cpp.o
 
 CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /home/davis/CAD_Project/sources/Manager.cpp
+ /home/davis/CAD_Project/headers/Circle.hpp
+ /home/davis/CAD_Project/headers/Line.hpp
  /home/davis/CAD_Project/headers/Manager.hpp
  /home/davis/CAD_Project/headers/Plane.hpp
  /home/davis/CAD_Project/headers/Point.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
+ /usr/include/asm-generic/errno-base.h
+ /usr/include/asm-generic/errno.h
  /usr/include/asm-generic/int-ll64.h
  /usr/include/asm-generic/posix_types.h
  /usr/include/asm-generic/types.h
@@ -1163,8 +1163,13 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/bits/allocator.h
  /usr/include/c++/15/bits/atomic_base.h
  /usr/include/c++/15/bits/atomic_lockfree_defines.h
+ /usr/include/c++/15/bits/basic_string.h
+ /usr/include/c++/15/bits/basic_string.tcc
+ /usr/include/c++/15/bits/char_traits.h
+ /usr/include/c++/15/bits/charconv.h
  /usr/include/c++/15/bits/concept_check.h
  /usr/include/c++/15/bits/cpp_type_traits.h
+ /usr/include/c++/15/bits/cxxabi_forced.h
  /usr/include/c++/15/bits/cxxabi_init_exception.h
  /usr/include/c++/15/bits/enable_special_members.h
  /usr/include/c++/15/bits/erase_if.h
@@ -1177,12 +1182,14 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/bits/hashtable.h
  /usr/include/c++/15/bits/hashtable_policy.h
  /usr/include/c++/15/bits/invoke.h
+ /usr/include/c++/15/bits/localefwd.h
  /usr/include/c++/15/bits/memory_resource.h
  /usr/include/c++/15/bits/memoryfwd.h
  /usr/include/c++/15/bits/move.h
  /usr/include/c++/15/bits/nested_exception.h
  /usr/include/c++/15/bits/new_allocator.h
  /usr/include/c++/15/bits/node_handle.h
+ /usr/include/c++/15/bits/ostream_insert.h
  /usr/include/c++/15/bits/postypes.h
  /usr/include/c++/15/bits/predefined_ops.h
  /usr/include/c++/15/bits/ptr_traits.h
@@ -1206,6 +1213,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/bits/stl_tempbuf.h
  /usr/include/c++/15/bits/stl_uninitialized.h
  /usr/include/c++/15/bits/stl_vector.h
+ /usr/include/c++/15/bits/string_view.tcc
  /usr/include/c++/15/bits/stringfwd.h
  /usr/include/c++/15/bits/unique_ptr.h
  /usr/include/c++/15/bits/unordered_map.h
@@ -1214,9 +1222,14 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/bits/utility.h
  /usr/include/c++/15/bits/vector.tcc
  /usr/include/c++/15/bits/version.h
+ /usr/include/c++/15/cctype
+ /usr/include/c++/15/cerrno
+ /usr/include/c++/15/clocale
  /usr/include/c++/15/cmath
  /usr/include/c++/15/concepts
  /usr/include/c++/15/cstddef
+ /usr/include/c++/15/cstdio
+ /usr/include/c++/15/cstdlib
  /usr/include/c++/15/cwchar
  /usr/include/c++/15/debug/assertions.h
  /usr/include/c++/15/debug/debug.h
@@ -1226,6 +1239,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/ext/atomicity.h
  /usr/include/c++/15/ext/concurrence.h
  /usr/include/c++/15/ext/numeric_traits.h
+ /usr/include/c++/15/ext/string_conversions.h
  /usr/include/c++/15/ext/type_traits.h
  /usr/include/c++/15/initializer_list
  /usr/include/c++/15/iosfwd
@@ -1235,6 +1249,9 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/pstl/execution_defs.h
  /usr/include/c++/15/pstl/glue_memory_defs.h
  /usr/include/c++/15/pstl/pstl_config.h
+ /usr/include/c++/15/stdexcept
+ /usr/include/c++/15/string
+ /usr/include/c++/15/string_view
  /usr/include/c++/15/tr1/bessel_function.tcc
  /usr/include/c++/15/tr1/beta_function.tcc
  /usr/include/c++/15/tr1/ell_integral.tcc
@@ -1252,21 +1269,27 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/c++/15/typeinfo
  /usr/include/c++/15/unordered_map
  /usr/include/c++/15/vector
+ /usr/include/ctype.h
  /usr/include/endian.h
+ /usr/include/errno.h
  /usr/include/features-time64.h
  /usr/include/features.h
+ /usr/include/linux/errno.h
  /usr/include/linux/posix_types.h
  /usr/include/linux/sched/types.h
  /usr/include/linux/stddef.h
  /usr/include/linux/types.h
+ /usr/include/locale.h
  /usr/include/math.h
  /usr/include/pthread.h
  /usr/include/sched.h
  /usr/include/stdc-predef.h
+ /usr/include/stdio.h
  /usr/include/stdlib.h
  /usr/include/time.h
  /usr/include/wchar.h
  /usr/include/x86_64-linux-gnu/asm/bitsperlong.h
+ /usr/include/x86_64-linux-gnu/asm/errno.h
  /usr/include/x86_64-linux-gnu/asm/posix_types.h
  /usr/include/x86_64-linux-gnu/asm/posix_types_64.h
  /usr/include/x86_64-linux-gnu/asm/types.h
@@ -1275,6 +1298,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/x86_64-linux-gnu/bits/cpu-set.h
  /usr/include/x86_64-linux-gnu/bits/endian.h
  /usr/include/x86_64-linux-gnu/bits/endianness.h
+ /usr/include/x86_64-linux-gnu/bits/errno.h
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h
  /usr/include/x86_64-linux-gnu/bits/floatn.h
  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h
@@ -1283,6 +1307,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/x86_64-linux-gnu/bits/iscanonical.h
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h
+ /usr/include/x86_64-linux-gnu/bits/locale.h
  /usr/include/x86_64-linux-gnu/bits/long-double.h
  /usr/include/x86_64-linux-gnu/bits/math-vector.h
  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h
@@ -1296,6 +1321,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/x86_64-linux-gnu/bits/select.h
  /usr/include/x86_64-linux-gnu/bits/setjmp.h
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h
+ /usr/include/x86_64-linux-gnu/bits/stdio_lim.h
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h
  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h
  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h
@@ -1307,14 +1333,19 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/x86_64-linux-gnu/bits/types.h
  /usr/include/x86_64-linux-gnu/bits/types/FILE.h
  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h
+ /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h
+ /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h
  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h
  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h
  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h
  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h
+ /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h
+ /usr/include/x86_64-linux-gnu/bits/types/error_t.h
  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h
  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h
+ /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h
  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h
  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h
  /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h
@@ -1333,6 +1364,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
  /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h
+ /usr/include/x86_64-linux-gnu/c++/15/bits/c++locale.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr.h
@@ -1349,12 +1381,13 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o
 CMakeFiles/project_lib.dir/sources/PlaneAction.cpp.o
  /home/davis/CAD_Project/sources/PlaneAction.cpp
  /home/davis/CAD_Project/headers/Action.hpp
+ /home/davis/CAD_Project/headers/Circle.hpp
+ /home/davis/CAD_Project/headers/Line.hpp
  /home/davis/CAD_Project/headers/Manager.hpp
  /home/davis/CAD_Project/headers/Plane.hpp
  /home/davis/CAD_Project/headers/PlaneAction.hpp
  /home/davis/CAD_Project/headers/Point.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -1730,7 +1763,6 @@ CMakeFiles/project_lib.dir/sources/PointAction.cpp.o
  /home/davis/CAD_Project/headers/Point.hpp
  /home/davis/CAD_Project/headers/PointAction.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -2116,7 +2148,6 @@ CMakeFiles/project_lib.dir/sources/Server.cpp.o
  /home/davis/CAD_Project/headers/PointAction.hpp
  /home/davis/CAD_Project/headers/PointJson.hpp
  /home/davis/CAD_Project/headers/Server.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/arpa/inet.h
@@ -3663,7 +3694,6 @@ CMakeFiles/project_lib.dir/sources/circle.cpp.o
  /home/davis/CAD_Project/sources/circle.cpp
  /home/davis/CAD_Project/headers/Circle.hpp
  /home/davis/CAD_Project/headers/Point.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -3896,7 +3926,6 @@ CMakeFiles/project_lib.dir/sources/line.cpp.o
  /home/davis/CAD_Project/sources/line.cpp
  /home/davis/CAD_Project/headers/Line.hpp
  /home/davis/CAD_Project/headers/Point.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -4127,9 +4156,10 @@ CMakeFiles/project_lib.dir/sources/line.cpp.o
 
 CMakeFiles/project_lib.dir/sources/plane.cpp.o
  /home/davis/CAD_Project/sources/plane.cpp
+ /home/davis/CAD_Project/headers/Circle.hpp
+ /home/davis/CAD_Project/headers/Line.hpp
  /home/davis/CAD_Project/headers/Plane.hpp
  /home/davis/CAD_Project/headers/Point.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
@@ -4177,6 +4207,7 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o
  /usr/include/c++/15/bits/specfun.h
  /usr/include/c++/15/bits/std_abs.h
  /usr/include/c++/15/bits/stl_algobase.h
+ /usr/include/c++/15/bits/stl_bvector.h
  /usr/include/c++/15/bits/stl_construct.h
  /usr/include/c++/15/bits/stl_function.h
  /usr/include/c++/15/bits/stl_iterator.h
@@ -4186,12 +4217,14 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o
  /usr/include/c++/15/bits/stl_raw_storage_iter.h
  /usr/include/c++/15/bits/stl_tempbuf.h
  /usr/include/c++/15/bits/stl_uninitialized.h
+ /usr/include/c++/15/bits/stl_vector.h
  /usr/include/c++/15/bits/stringfwd.h
  /usr/include/c++/15/bits/unique_ptr.h
  /usr/include/c++/15/bits/unordered_map.h
  /usr/include/c++/15/bits/uses_allocator.h
  /usr/include/c++/15/bits/uses_allocator_args.h
  /usr/include/c++/15/bits/utility.h
+ /usr/include/c++/15/bits/vector.tcc
  /usr/include/c++/15/bits/version.h
  /usr/include/c++/15/cmath
  /usr/include/c++/15/concepts
@@ -4230,6 +4263,7 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o
  /usr/include/c++/15/type_traits
  /usr/include/c++/15/typeinfo
  /usr/include/c++/15/unordered_map
+ /usr/include/c++/15/vector
  /usr/include/endian.h
  /usr/include/features-time64.h
  /usr/include/features.h
@@ -4327,7 +4361,6 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o
 CMakeFiles/project_lib.dir/sources/point.cpp.o
  /home/davis/CAD_Project/sources/point.cpp
  /home/davis/CAD_Project/headers/Point.hpp
- /home/davis/CAD_Project/headers/Shape.hpp
  /home/davis/CAD_Project/headers/Vector3D.hpp
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h

@@ -36,6 +36,21 @@ PlaneAction::PlaneAction(Manager* manager) : plane(nullptr), manager(manager) {}
 
 PlaneAction::PlaneAction(Plane& plane) : plane(&plane), manager(nullptr) {}
 
+bool PlaneAction::checkingPlaneAction(const json& data) {
+    if (data.is_array() && data.size() == 7 && data[0] == 0 && data[1] == 0) {
+        Vector3D dir1 = parseVector(data[3]);
+        Vector3D dir2 = parseVector(data[4]);
+        Vector3D cross_product = parseVector(data[5]);
+        Vector3D dirs_cross = dir1.cross_prod(dir2);
+        Vector3D dirs_cr_op = -dirs_cross;
+        bool flag = (dirs_cross == cross_product || dirs_cr_op == cross_product);
+        if((dir1.scalar_product(dir2) == 0) && dir1.only_1() && dir2.only_1() && cross_product.only_1() && flag){
+            return true;
+        }
+    }
+    throw std::invalid_argument("Incorrect input for plane");
+}
+
 json PlaneAction::getPlaneState() const {
     if (!plane) {
         throw std::invalid_argument("Plane is not available");
@@ -52,7 +67,7 @@ json PlaneAction::getPlaneState() const {
 }
 
 json PlaneAction::execute(const json& data) {
-    if (!data.is_array() || data.size() != 7) {
+    if (data[1] == 0 && (!data.is_array() || data.size() != 7)) {
         throw std::invalid_argument("Plane action must contain seven elements");
     }
 
@@ -63,6 +78,10 @@ json PlaneAction::execute(const json& data) {
 
     if (!manager) {
         throw std::invalid_argument("Manager is not available");
+    }
+
+    if(!checkingPlaneAction(data)){
+        throw std::invalid_argument("Logic error when was created plane!");
     }
 
     const Point center = parsePoint(data[2]);

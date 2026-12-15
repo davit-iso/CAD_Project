@@ -41,6 +41,21 @@ PlaneType Plane::get_plane_type() const {
 }
 
 void Plane::update() {
-    // Update the plane's properties if needed
+
 }
 
+void Plane::add_point(double x, double y, double z) {
+    point_objects.push_back(std::make_unique<Point>(x, y, z));
+}
+
+void Plane::add_line(const Point& start_point, const Point& end_point) {
+    line_objects.push_back(std::make_unique<Line>(start_point, end_point));
+}
+
+void Plane::add_circle(double x, double y, double z, double radius) {
+    circle_objects.push_back(std::make_unique<Circle>(x, y, z, radius));
+}
+
+Point* get_point_by_id(int id);
+Line* get_line_by_id(long long id);
+Circle* get_circle_by_id(long long id);

@@ -1,12 +1,19 @@
 #include "CircleAction.hpp"
 
-CircleAction::CircleAction(Circle& circle) : circle(circle) {}
+CircleAction::CircleAction(Circle* circle) : circle(circle) {}
+
+CircleAction::CircleAction(Plane* plane) : plane(plane) {}
 
 json CircleAction::getCircleState() const {
     return {
-        {"center", circle.get_center()},
-        {"radius", circle.get_rad()}
+        {"center", circle->get_center()},
+        {"radius", circle->get_rad()}
     };
+}
+
+bool CircleAction::checkingCircleAction(const json& request) {
+
+    return false;
 }
 
 json CircleAction::execute(const json& data){

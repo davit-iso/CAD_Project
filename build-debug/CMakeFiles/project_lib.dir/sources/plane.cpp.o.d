@@ -1,8 +1,7 @@
 CMakeFiles/project_lib.dir/sources/plane.cpp.o: \
  /home/davis/CAD_Project/sources/plane.cpp /usr/include/stdc-predef.h \
  /home/davis/CAD_Project/headers/Plane.hpp \
- /home/davis/CAD_Project/headers/Point.hpp \
- /home/davis/CAD_Project/headers/Vector3D.hpp /usr/include/c++/15/cmath \
+ /home/davis/CAD_Project/headers/Line.hpp /usr/include/c++/15/cmath \
  /usr/include/c++/15/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h \
@@ -90,7 +89,9 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: \
  /usr/include/c++/15/tr1/poly_hermite.tcc \
  /usr/include/c++/15/tr1/poly_laguerre.tcc \
  /usr/include/c++/15/tr1/riemann_zeta.tcc \
- /home/davis/CAD_Project/headers/Shape.hpp \
+ /home/davis/CAD_Project/headers/Point.hpp \
+ /home/davis/CAD_Project/headers/Vector3D.hpp \
+ /home/davis/CAD_Project/headers/Circle.hpp \
  /usr/include/c++/15/unordered_map /usr/include/c++/15/initializer_list \
  /usr/include/c++/15/bits/unordered_map.h \
  /usr/include/c++/15/bits/hashtable.h \
@@ -166,4 +167,7 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: \
  /usr/include/c++/15/bits/atomic_lockfree_defines.h \
  /usr/include/c++/15/backward/auto_ptr.h \
  /usr/include/c++/15/pstl/glue_memory_defs.h \
- /usr/include/c++/15/pstl/execution_defs.h
+ /usr/include/c++/15/pstl/execution_defs.h /usr/include/c++/15/vector \
+ /usr/include/c++/15/bits/stl_vector.h \
+ /usr/include/c++/15/bits/stl_bvector.h \
+ /usr/include/c++/15/bits/vector.tcc

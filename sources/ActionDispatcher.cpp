@@ -18,35 +18,6 @@ Vector3D parseVector(const json& data) {
 
 ActionDispatcher::ActionDispatcher(Manager& manager) : manager(manager){}
 
-bool ActionDispatcher::checkingPlaneAction(const json& data) {
-    if (data.is_array() && data.size() == 7 && data[0] == 0 && data[1] == 0) {
-        Vector3D dir1 = parseVector(data[3]);
-        Vector3D dir2 = parseVector(data[4]);
-        Vector3D cross_product = parseVector(data[5]);
-        Vector3D dirs_cross = dir1.cross_prod(dir2);
-        Vector3D dirs_cr_op = -dirs_cross;
-        bool flag = (dirs_cross == cross_product || dirs_cr_op == cross_product);
-        if((dir1.scalar_product(dir2) == 0) && dir1.only_1() && dir2.only_1() && cross_product.only_1() && flag){
-            return true;
-        }
-    }
-    throw std::invalid_argument("Incorrect input for plane");
-}
-
-bool ActionDispatcher::checkingLineAction(const json& request) {
-
-    return false;
-}
-
-bool ActionDispatcher::checkingCircleAction(const json& request) {
-
-    return false;
-}
-
-bool ActionDispatcher::checkingPointAction(const json& request) {
-    return false;
-}
-
 bool ActionDispatcher::checkingDeleteAction(const json& request) {
     return false;
 }
@@ -59,18 +30,18 @@ json ActionDispatcher::dispatch(const json& request) {
             throw std::invalid_argument("Request must be an array");
         }
 
-        if(request[0] == 0 && checkingPlaneAction(request)) {
+        if(request[0] == 0) {
             response["result"] = PlaneAction(&(this->manager)).execute(request);
-        } else if(request[0] == 1 && checkingPointAction(request) && manager.get_active_plane()) {
-
-        } else if (request[0] == 2 && checkingLineAction(request) && manager.get_active_plane()) {
-
-        } else if(request[0] == 3 && checkingCircleAction(request) && manager.get_active_plane()) {
-
-        } else if (request[0] == 4 && checkingDeleteAction(request) && manager.get_active_plane()) {
-
+        } else if(request[0] == 1 && manager.get_active_plane()) {
+            response["result"] = PointAction(this->manager.get_active_plane()).execute(request);
+        } else if (request[0] == 2 && manager.get_active_plane()) {
+            response["result"] = LineAction(this->manager.get_active_plane()).execute(request);
+        } else if(request[0] == 3 && manager.get_active_plane()) {
+            response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
+        } else if (request[0] == 4 && manager.get_active_plane()) {
+            
         } else {
-            throw std::invalid_argument("Unknown action: " + request[0].dump());
+            throw std::invalid_argument("Unknown action: " + request[0].get<int>());
         }
 
         response["success"] = true;

@@ -1,56 +1,50 @@
-
 #include "PointAction.hpp"
+#include "Plane.hpp"
 
-PointAction::PointAction(Point& point) : point(point) {}
+PointAction::PointAction(Point* point) : point(point) {}
+
+PointAction::PointAction(Plane* plane) : plane(plane) {}
 
 json PointAction::getPointState() const {
     return {
-        {"x", point.get_vector().get_x()},
-        {"y", point.get_vector().get_y()},
-        {"z", point.get_vector().get_z()}
+        {"x", point->get_vector().get_x()},
+        {"y", point->get_vector().get_y()},
+        {"z", point->get_vector().get_z()}
     };
 }
 
+bool PointAction::checkingPointAction(const json& request, Plane* plane) {
+    if (request[1] == 0) {
+        const Vector3D point(request[2][0], request[2][1], request[2][2]);
+        return point.scalar_product(plane->get_cross_pr()) < 1e-10;
+    }
+
+    if (request[1] == 1) {
+        const Vector3D point(request[2][0], request[2][1], request[2][2]);
+        return point.scalar_product(plane->get_cross_pr()) < 1e-10;
+    }
+
+    return false;
+}
+
 json PointAction::execute(const json& data) {
+    if (data[1] == 0) {
+        if (!checkingPointAction(data, plane)) {
+            throw std::invalid_argument("Point isn't on Plane!");
+        }
 
-    if (!data.contains("operation") || !data["operation"].is_string()){
-        throw std::invalid_argument(
-            "Missing operation"
-        );
+        plane->add_point(data[2][0], data[2][1], data[2][2]);
+        return {{"result", "Point created successfully"}};
     }
 
-    std::string operation = data["operation"];
+    if (data[1] == 1) {
+        if (!point) {
+            throw std::invalid_argument("Point is not available");
+        }
 
-    if (operation == "get_id") {
+        point->update(data[2][0], data[2][1], data[2][2]);
         return getPointState();
     }
 
-    if(operation == "update_by_vector"){
-        Vector3D vec = data.at("vector").get<Vector3D>();
-        point.update(vec);
-
-        return getPointState();
-    }
-
-    if(operation == "update_by_coordinates"){
-        double x = data.at("x").get<double>();
-        double y = data.at("y").get<double>();
-        double z = data.at("z").get<double>();
-        point.update(x, y, z);
-
-        return getPointState();
-    }
-
-    if(operation == "get_unit"){
-        Vector3D vec = data.at("vector").get<Vector3D>();
-        vec = vec.get_unit();
-
-        return {
-            {"unit_vector", vec}
-        };
-    }
-
-    throw std::invalid_argument(
-        "Unknown Point operation: " + operation
-    );
+    throw std::invalid_argument("Unknown Point operation");
 }

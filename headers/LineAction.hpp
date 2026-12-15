@@ -13,12 +13,13 @@ using json = nlohmann::json;
 
 class LineAction : public Action{
 private:
-    Line& line;
-
+    Line* line = nullptr;
+    Plane* plane = nullptr;
     json getLineState() const;
+    bool checkingLineAction(const json& request);
 
 public:
-    explicit LineAction(Line& line);
-
+    explicit LineAction(Line* line);
+    explicit LineAction(Plane* plane);
     json execute(const json& data) override;
 };

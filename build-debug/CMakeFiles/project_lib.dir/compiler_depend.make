@@ -15,7 +15,6 @@ CMakeFiles/project_lib.dir/sources/ActionDispatcher.cpp.o: /home/davis/CAD_Proje
   /home/davis/CAD_Project/headers/Point.hpp \
   /home/davis/CAD_Project/headers/PointAction.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -392,7 +391,6 @@ CMakeFiles/project_lib.dir/sources/CircleAction.cpp.o: /home/davis/CAD_Project/s
   /home/davis/CAD_Project/headers/CircleJson.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -769,7 +767,6 @@ CMakeFiles/project_lib.dir/sources/LineAction.cpp.o: /home/davis/CAD_Project/sou
   /home/davis/CAD_Project/headers/LineJson.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -1140,13 +1137,16 @@ CMakeFiles/project_lib.dir/sources/LineAction.cpp.o: /home/davis/CAD_Project/sou
   /usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h
 
 CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/sources/Manager.cpp \
+  /home/davis/CAD_Project/headers/Circle.hpp \
+  /home/davis/CAD_Project/headers/Line.hpp \
   /home/davis/CAD_Project/headers/Manager.hpp \
   /home/davis/CAD_Project/headers/Plane.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
+  /usr/include/asm-generic/errno-base.h \
+  /usr/include/asm-generic/errno.h \
   /usr/include/asm-generic/int-ll64.h \
   /usr/include/asm-generic/posix_types.h \
   /usr/include/asm-generic/types.h \
@@ -1159,8 +1159,13 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/bits/allocator.h \
   /usr/include/c++/15/bits/atomic_base.h \
   /usr/include/c++/15/bits/atomic_lockfree_defines.h \
+  /usr/include/c++/15/bits/basic_string.h \
+  /usr/include/c++/15/bits/basic_string.tcc \
+  /usr/include/c++/15/bits/char_traits.h \
+  /usr/include/c++/15/bits/charconv.h \
   /usr/include/c++/15/bits/concept_check.h \
   /usr/include/c++/15/bits/cpp_type_traits.h \
+  /usr/include/c++/15/bits/cxxabi_forced.h \
   /usr/include/c++/15/bits/cxxabi_init_exception.h \
   /usr/include/c++/15/bits/enable_special_members.h \
   /usr/include/c++/15/bits/erase_if.h \
@@ -1173,12 +1178,14 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/bits/hashtable.h \
   /usr/include/c++/15/bits/hashtable_policy.h \
   /usr/include/c++/15/bits/invoke.h \
+  /usr/include/c++/15/bits/localefwd.h \
   /usr/include/c++/15/bits/memory_resource.h \
   /usr/include/c++/15/bits/memoryfwd.h \
   /usr/include/c++/15/bits/move.h \
   /usr/include/c++/15/bits/nested_exception.h \
   /usr/include/c++/15/bits/new_allocator.h \
   /usr/include/c++/15/bits/node_handle.h \
+  /usr/include/c++/15/bits/ostream_insert.h \
   /usr/include/c++/15/bits/postypes.h \
   /usr/include/c++/15/bits/predefined_ops.h \
   /usr/include/c++/15/bits/ptr_traits.h \
@@ -1202,6 +1209,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/bits/stl_tempbuf.h \
   /usr/include/c++/15/bits/stl_uninitialized.h \
   /usr/include/c++/15/bits/stl_vector.h \
+  /usr/include/c++/15/bits/string_view.tcc \
   /usr/include/c++/15/bits/stringfwd.h \
   /usr/include/c++/15/bits/unique_ptr.h \
   /usr/include/c++/15/bits/unordered_map.h \
@@ -1210,9 +1218,14 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/bits/utility.h \
   /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
+  /usr/include/c++/15/cctype \
+  /usr/include/c++/15/cerrno \
+  /usr/include/c++/15/clocale \
   /usr/include/c++/15/cmath \
   /usr/include/c++/15/concepts \
   /usr/include/c++/15/cstddef \
+  /usr/include/c++/15/cstdio \
+  /usr/include/c++/15/cstdlib \
   /usr/include/c++/15/cwchar \
   /usr/include/c++/15/debug/assertions.h \
   /usr/include/c++/15/debug/debug.h \
@@ -1222,6 +1235,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/ext/atomicity.h \
   /usr/include/c++/15/ext/concurrence.h \
   /usr/include/c++/15/ext/numeric_traits.h \
+  /usr/include/c++/15/ext/string_conversions.h \
   /usr/include/c++/15/ext/type_traits.h \
   /usr/include/c++/15/initializer_list \
   /usr/include/c++/15/iosfwd \
@@ -1231,6 +1245,9 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/pstl/execution_defs.h \
   /usr/include/c++/15/pstl/glue_memory_defs.h \
   /usr/include/c++/15/pstl/pstl_config.h \
+  /usr/include/c++/15/stdexcept \
+  /usr/include/c++/15/string \
+  /usr/include/c++/15/string_view \
   /usr/include/c++/15/tr1/bessel_function.tcc \
   /usr/include/c++/15/tr1/beta_function.tcc \
   /usr/include/c++/15/tr1/ell_integral.tcc \
@@ -1248,21 +1265,27 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/c++/15/typeinfo \
   /usr/include/c++/15/unordered_map \
   /usr/include/c++/15/vector \
+  /usr/include/ctype.h \
   /usr/include/endian.h \
+  /usr/include/errno.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
+  /usr/include/linux/errno.h \
   /usr/include/linux/posix_types.h \
   /usr/include/linux/sched/types.h \
   /usr/include/linux/stddef.h \
   /usr/include/linux/types.h \
+  /usr/include/locale.h \
   /usr/include/math.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
+  /usr/include/stdio.h \
   /usr/include/stdlib.h \
   /usr/include/time.h \
   /usr/include/wchar.h \
   /usr/include/x86_64-linux-gnu/asm/bitsperlong.h \
+  /usr/include/x86_64-linux-gnu/asm/errno.h \
   /usr/include/x86_64-linux-gnu/asm/posix_types.h \
   /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
   /usr/include/x86_64-linux-gnu/asm/types.h \
@@ -1271,6 +1294,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/x86_64-linux-gnu/bits/cpu-set.h \
   /usr/include/x86_64-linux-gnu/bits/endian.h \
   /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/errno.h \
   /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
   /usr/include/x86_64-linux-gnu/bits/floatn.h \
   /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
@@ -1279,6 +1303,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
   /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
   /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/x86_64-linux-gnu/bits/locale.h \
   /usr/include/x86_64-linux-gnu/bits/long-double.h \
   /usr/include/x86_64-linux-gnu/bits/math-vector.h \
   /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
@@ -1292,6 +1317,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
@@ -1303,14 +1329,19 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/x86_64-linux-gnu/bits/types.h \
   /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
   /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h \
@@ -1329,6 +1360,7 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
   /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
+  /usr/include/x86_64-linux-gnu/c++/15/bits/c++locale.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/gthr.h \
@@ -1344,12 +1376,13 @@ CMakeFiles/project_lib.dir/sources/Manager.cpp.o: /home/davis/CAD_Project/source
 
 CMakeFiles/project_lib.dir/sources/PlaneAction.cpp.o: /home/davis/CAD_Project/sources/PlaneAction.cpp \
   /home/davis/CAD_Project/headers/Action.hpp \
+  /home/davis/CAD_Project/headers/Circle.hpp \
+  /home/davis/CAD_Project/headers/Line.hpp \
   /home/davis/CAD_Project/headers/Manager.hpp \
   /home/davis/CAD_Project/headers/Plane.hpp \
   /home/davis/CAD_Project/headers/PlaneAction.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -1724,7 +1757,6 @@ CMakeFiles/project_lib.dir/sources/PointAction.cpp.o: /home/davis/CAD_Project/so
   /home/davis/CAD_Project/headers/Point.hpp \
   /home/davis/CAD_Project/headers/PointAction.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -2109,7 +2141,6 @@ CMakeFiles/project_lib.dir/sources/Server.cpp.o: /home/davis/CAD_Project/sources
   /home/davis/CAD_Project/headers/PointAction.hpp \
   /home/davis/CAD_Project/headers/PointJson.hpp \
   /home/davis/CAD_Project/headers/Server.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/arpa/inet.h \
@@ -3655,7 +3686,6 @@ CMakeFiles/project_lib.dir/sources/Server.cpp.o: /home/davis/CAD_Project/sources
 CMakeFiles/project_lib.dir/sources/circle.cpp.o: /home/davis/CAD_Project/sources/circle.cpp \
   /home/davis/CAD_Project/headers/Circle.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -3887,7 +3917,6 @@ CMakeFiles/project_lib.dir/sources/circle.cpp.o: /home/davis/CAD_Project/sources
 CMakeFiles/project_lib.dir/sources/line.cpp.o: /home/davis/CAD_Project/sources/line.cpp \
   /home/davis/CAD_Project/headers/Line.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -4117,9 +4146,10 @@ CMakeFiles/project_lib.dir/sources/line.cpp.o: /home/davis/CAD_Project/sources/l
   /usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h
 
 CMakeFiles/project_lib.dir/sources/plane.cpp.o: /home/davis/CAD_Project/sources/plane.cpp \
+  /home/davis/CAD_Project/headers/Circle.hpp \
+  /home/davis/CAD_Project/headers/Line.hpp \
   /home/davis/CAD_Project/headers/Plane.hpp \
   /home/davis/CAD_Project/headers/Point.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -4167,6 +4197,7 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: /home/davis/CAD_Project/sources/
   /usr/include/c++/15/bits/specfun.h \
   /usr/include/c++/15/bits/std_abs.h \
   /usr/include/c++/15/bits/stl_algobase.h \
+  /usr/include/c++/15/bits/stl_bvector.h \
   /usr/include/c++/15/bits/stl_construct.h \
   /usr/include/c++/15/bits/stl_function.h \
   /usr/include/c++/15/bits/stl_iterator.h \
@@ -4176,12 +4207,14 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: /home/davis/CAD_Project/sources/
   /usr/include/c++/15/bits/stl_raw_storage_iter.h \
   /usr/include/c++/15/bits/stl_tempbuf.h \
   /usr/include/c++/15/bits/stl_uninitialized.h \
+  /usr/include/c++/15/bits/stl_vector.h \
   /usr/include/c++/15/bits/stringfwd.h \
   /usr/include/c++/15/bits/unique_ptr.h \
   /usr/include/c++/15/bits/unordered_map.h \
   /usr/include/c++/15/bits/uses_allocator.h \
   /usr/include/c++/15/bits/uses_allocator_args.h \
   /usr/include/c++/15/bits/utility.h \
+  /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
   /usr/include/c++/15/cmath \
   /usr/include/c++/15/concepts \
@@ -4220,6 +4253,7 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: /home/davis/CAD_Project/sources/
   /usr/include/c++/15/type_traits \
   /usr/include/c++/15/typeinfo \
   /usr/include/c++/15/unordered_map \
+  /usr/include/c++/15/vector \
   /usr/include/endian.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
@@ -4316,7 +4350,6 @@ CMakeFiles/project_lib.dir/sources/plane.cpp.o: /home/davis/CAD_Project/sources/
 
 CMakeFiles/project_lib.dir/sources/point.cpp.o: /home/davis/CAD_Project/sources/point.cpp \
   /home/davis/CAD_Project/headers/Point.hpp \
-  /home/davis/CAD_Project/headers/Shape.hpp \
   /home/davis/CAD_Project/headers/Vector3D.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -5353,8 +5386,6 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /usr/include/boost/intrusive/detail/equal_to_value.hpp:
 
-/usr/include/boost/intrusive/detail/empty_node_checker.hpp:
-
 /usr/include/boost/asio/detail/conditionally_enabled_event.hpp:
 
 /usr/include/boost/exception/exception.hpp:
@@ -5440,6 +5471,8 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 /usr/include/boost/type_traits/has_less.hpp:
 
 /usr/include/boost/asio/detail/concurrency_hint.hpp:
+
+/usr/include/boost/intrusive/detail/empty_node_checker.hpp:
 
 /usr/include/boost/asio/detail/assert.hpp:
 
@@ -5853,18 +5886,6 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /usr/include/arpa/inet.h:
 
-/usr/include/boost/asio/traits/static_require_concept.hpp:
-
-/usr/include/boost/asio/detail/buffer_sequence_adapter.hpp:
-
-/usr/include/nlohmann/detail/meta/detected.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/epoll.h:
-
-/usr/include/boost/beast/http/read.hpp:
-
-/usr/include/boost/container_hash/hash_is_avalanching.hpp:
-
 /usr/include/c++/15/bits/streambuf_iterator.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/error_t.h:
@@ -6027,12 +6048,6 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /usr/include/c++/15/cstdlib:
 
-/usr/include/c++/15/bits/fs_path.h:
-
-/home/davis/CAD_Project/sources/ActionDispatcher.cpp:
-
-/usr/include/c++/15/iomanip:
-
 /usr/include/boost/asio/detail/deadline_timer_service.hpp:
 
 /usr/include/boost/intrusive/detail/get_value_traits.hpp:
@@ -6091,45 +6106,15 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /home/davis/CAD_Project/headers/Vector3D.hpp:
 
+/home/davis/CAD_Project/sources/ActionDispatcher.cpp:
+
+/usr/include/c++/15/iomanip:
+
 /usr/include/c++/15/bits/functional_hash.h:
 
 /usr/include/boost/asio/read_until.hpp:
 
 /usr/include/c++/15/ext/type_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/locale.h:
-
-/usr/include/boost/type_traits/extent.hpp:
-
-/usr/include/boost/asio/completion_condition.hpp:
-
-/usr/include/boost/type_traits/has_trivial_copy.hpp:
-
-/usr/include/boost/asio/uses_executor.hpp:
-
-/usr/include/c++/15/tr1/modified_bessel_func.tcc:
-
-/usr/include/boost/asio/detail/memory.hpp:
-
-/usr/include/boost/asio/impl/use_future.hpp:
-
-/usr/include/boost/type_traits/remove_volatile.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
-
-/usr/include/boost/beast/websocket/impl/write.hpp:
-
-/usr/include/nlohmann/adl_serializer.hpp:
-
-/usr/include/c++/15/bits/stl_uninitialized.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/messages_members.h:
-
-/usr/include/boost/enable_shared_from_this.hpp:
-
-/usr/include/boost/asio/execution/bad_executor.hpp:
-
-/home/davis/CAD_Project/headers/PointJson.hpp:
 
 /usr/include/c++/15/bits/ptr_traits.h:
 
@@ -6154,6 +6139,40 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 /usr/include/boost/move/detail/pointer_element.hpp:
 
 /usr/include/nlohmann/detail/json_custom_base_class.hpp:
+
+/home/davis/CAD_Project/headers/PointJson.hpp:
+
+/usr/include/boost/asio/detail/memory.hpp:
+
+/usr/include/boost/asio/impl/use_future.hpp:
+
+/usr/include/boost/type_traits/remove_volatile.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
+
+/usr/include/boost/beast/websocket/impl/write.hpp:
+
+/usr/include/nlohmann/adl_serializer.hpp:
+
+/usr/include/c++/15/bits/stl_uninitialized.h:
+
+/usr/include/x86_64-linux-gnu/c++/15/bits/messages_members.h:
+
+/usr/include/boost/enable_shared_from_this.hpp:
+
+/usr/include/boost/asio/execution/bad_executor.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/locale.h:
+
+/usr/include/boost/type_traits/extent.hpp:
+
+/usr/include/boost/asio/completion_condition.hpp:
+
+/usr/include/boost/type_traits/has_trivial_copy.hpp:
+
+/usr/include/boost/asio/uses_executor.hpp:
+
+/usr/include/c++/15/tr1/modified_bessel_func.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
@@ -6279,10 +6298,6 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /usr/include/c++/15/bits/align.h:
 
-/usr/include/c++/15/bits/stringfwd.h:
-
-/usr/include/boost/asio/traits/query_free.hpp:
-
 /usr/include/nlohmann/detail/conversions/to_json.hpp:
 
 /usr/include/c++/15/bits/ostream_insert.h:
@@ -6308,6 +6323,12 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 /usr/include/boost/asio/traits/require_free.hpp:
 
 /usr/include/c++/15/bits/allocator.h:
+
+/usr/include/c++/15/bits/fs_path.h:
+
+/usr/include/boost/asio/traits/query_free.hpp:
+
+/usr/include/c++/15/bits/stringfwd.h:
 
 /usr/include/c++/15/bits/atomic_base.h:
 
@@ -6843,6 +6864,18 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 
 /usr/include/boost/beast/http/impl/field.ipp:
 
+/usr/include/boost/asio/traits/static_require_concept.hpp:
+
+/usr/include/boost/asio/detail/buffer_sequence_adapter.hpp:
+
+/usr/include/nlohmann/detail/meta/detected.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/epoll.h:
+
+/usr/include/boost/beast/http/read.hpp:
+
+/usr/include/boost/container_hash/hash_is_avalanching.hpp:
+
 /usr/include/c++/15/bits/new_allocator.h:
 
 /usr/include/boost/asio/detail/limits.hpp:
@@ -7216,8 +7249,6 @@ CMakeFiles/project_lib.dir/sources/vector3d.cpp.o: /home/davis/CAD_Project/sourc
 /usr/include/boost/asio/impl/io_context.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
-
-/home/davis/CAD_Project/headers/Shape.hpp:
 
 /usr/include/boost/asio/impl/io_context.ipp:
 

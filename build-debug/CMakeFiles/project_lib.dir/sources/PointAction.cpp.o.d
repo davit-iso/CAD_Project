@@ -300,5 +300,7 @@ CMakeFiles/project_lib.dir/sources/PointAction.cpp.o: \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
  /home/davis/CAD_Project/headers/Point.hpp \
  /home/davis/CAD_Project/headers/Vector3D.hpp \
- /home/davis/CAD_Project/headers/Shape.hpp \
- /home/davis/CAD_Project/headers/PointJson.hpp
+ /home/davis/CAD_Project/headers/PointJson.hpp \
+ /home/davis/CAD_Project/headers/Plane.hpp \
+ /home/davis/CAD_Project/headers/Line.hpp \
+ /home/davis/CAD_Project/headers/Circle.hpp

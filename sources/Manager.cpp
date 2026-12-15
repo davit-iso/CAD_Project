@@ -10,7 +10,7 @@ Manager& Manager::getInstance(){
 void Manager::add_plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p) {
     planes.push_back(std::make_unique<Plane>(center, size, direct1, direct2, cross_p));
     if(!active_plane){
-        active_plane = planes[0].get();
+        active_plane = planes[planes.size() - 1].get();
     }
 }
 

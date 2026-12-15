@@ -28,13 +28,19 @@ public:
     long long get_id() const;
     PlaneType get_plane_type() const;
     void update();
+    void add_point(double x, double y, double z);
+    void add_line(const Point& start_point, const Point& end_point);
+    void add_circle(double x, double y, double z, double radius);
+    Point* get_point_by_id(int id);
+    Line* get_line_by_id(long long id);
+    Circle* get_circle_by_id(long long id);
     ~Plane() = default;
 
 
 private:
-    std::vector<Point> point_objects;
-    std::vector<Line> line_objects;
-    std::vector<Circle> circle_objects;
+    std::vector<std::unique_ptr<Point>> point_objects;
+    std::vector<std::unique_ptr<Line>> line_objects;
+    std::vector<std::unique_ptr<Circle>> circle_objects;
     PlaneType m_plane_type;
     Point m_center;
     Vector3D dir1;
