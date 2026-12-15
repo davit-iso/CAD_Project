@@ -16,6 +16,7 @@ private:
     bool checkingLineAction(const json& request);
     bool checkingCircleAction(const json& request);
     bool checkingPointAction(const json& request);
+    bool checkingDeleteAction(const json& request);
 
 public:
     explicit ActionDispatcher(Manager& manager);

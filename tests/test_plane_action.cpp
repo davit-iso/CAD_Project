@@ -5,23 +5,37 @@
 TEST(PlaneAction, CreatesPlaneFromRequestData) {
     Manager& manager = Manager::getInstance();
     ActionDispatcher dispatcher(manager);
-    json request = {
-        {"action", "plane"},
-        {"data", {
-            {"operation", "create_plane"},
-            {"center", {{"x", 0}, {"y", 0}, {"z", 0}}},
-            {"size", 10},
-            {"dir1", {{"x", 1}, {"y", 0}, {"z", 2}}},
-            {"dir2", {{"x", 1}, {"y", -0.5}, {"z", -0.5}}},
-            {"cross_product", {{"x", 1}, {"y", 2.5}, {"z", -0.5}}}
-        }}
+    const json request = {
+        0,
+        0,
+        {0, 0, 0},
+        {1, 0, 0},
+        {0, 1, 0},
+        {0, 0, 1},
+        10
     };
 
-    json response = dispatcher.dispatch(request);
+    const json response = dispatcher.dispatch(request);
 
     ASSERT_TRUE(response["success"].get<bool>());
     EXPECT_EQ(
         response["result"]["result"],
         "Plane created successfully"
     );
+
+    const Plane* plane = manager.get_active_plane();
+    ASSERT_NE(plane, nullptr);
+    EXPECT_DOUBLE_EQ(plane->get_size(), 10);
+    EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_x(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_y(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_z(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_dir1().get_x(), 1);
+    EXPECT_DOUBLE_EQ(plane->get_dir1().get_y(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_dir1().get_z(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_dir2().get_x(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_dir2().get_y(), 1);
+    EXPECT_DOUBLE_EQ(plane->get_dir2().get_z(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_x(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_y(), 0);
+    EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_z(), 1);
 }

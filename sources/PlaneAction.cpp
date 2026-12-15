@@ -1,5 +1,35 @@
 #include "PlaneAction.hpp"
 
+namespace {
+Point parsePoint(const json& data) {
+    if (!data.is_array() || data.size() != 3 ||
+        !data[0].is_number() || !data[1].is_number() ||
+        !data[2].is_number()) {
+        throw std::invalid_argument("Coordinates must be an array of three numbers");
+    }
+
+    return Point(
+        data[0].get<double>(),
+        data[1].get<double>(),
+        data[2].get<double>()
+    );
+}
+
+Vector3D parseVector(const json& data) {
+    if (!data.is_array() || data.size() != 3 ||
+        !data[0].is_number() || !data[1].is_number() ||
+        !data[2].is_number()) {
+        throw std::invalid_argument("Vectors must be arrays of three numbers");
+    }
+
+    return Vector3D(
+        data[0].get<double>(),
+        data[1].get<double>(),
+        data[2].get<double>()
+    );
+}
+}
+
 PlaneAction::PlaneAction(Manager* manager, Plane* plane) : plane(plane), manager(manager) {}
 
 PlaneAction::PlaneAction(Manager* manager) : plane(nullptr), manager(manager) {}
@@ -22,38 +52,29 @@ json PlaneAction::getPlaneState() const {
 }
 
 json PlaneAction::execute(const json& data) {
-    if (!data.contains("operation") || !data["operation"].is_string()) {
-        throw std::invalid_argument("Missing operation");
+    if (!data.is_array() || data.size() != 7) {
+        throw std::invalid_argument("Plane action must contain seven elements");
     }
 
-    std::string operation = data["operation"];
-
-    if(operation == "create_plane"){
-        if (!manager) {
-            throw std::invalid_argument("Manager is not available");
-        }
-
-        Point center = data.at("center").get<Point>();
-        double size = data.at("size").get<double>();
-        Vector3D dir1 = data.at("dir1").get<Vector3D>();
-        Vector3D dir2 = data.at("dir2").get<Vector3D>();
-        Vector3D cross_product = data.at("cross_product").get<Vector3D>();
-        /*
-        
-
-            Avelacnel PlaneType deduction & avelacnel ayn vorpes funkciaji parametr
-
-
-        */
-        manager->add_plane(center, size, dir1, dir2, cross_product);
-        return {
-            {"result", "Plane created successfully"},
-        };
+    if (!data[0].is_number_integer() || data[0] != 0 ||
+        !data[1].is_number_integer() || data[1] != 0) {
+        throw std::invalid_argument("Invalid plane action");
     }
 
-    if (operation == "get_plane_state") {
-        return getPlaneState();
+    if (!manager) {
+        throw std::invalid_argument("Manager is not available");
     }
 
-    return getPlaneState();
+    const Point center = parsePoint(data[2]);
+    const Vector3D dir1 = parseVector(data[3]);
+    const Vector3D dir2 = parseVector(data[4]);
+    const Vector3D cross_product = parseVector(data[5]);
+
+    if (!data[6].is_number()) {
+        throw std::invalid_argument("Plane size must be a number");
+    }
+
+    manager->add_plane(center, data[6].get<double>(), dir1, dir2, cross_product);
+
+    return {{"result", "Plane created successfully"}};
 }

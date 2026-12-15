@@ -15,6 +15,7 @@ public:
     void remove_plane(long long id);
     Plane* get_plane(long long id);
     Plane* get_active_plane();
-    void change_active_plane(long long id);
+    void save_active_plane();
+    void set_active_plane(long long id);
     ~Manager() = default;
 };
