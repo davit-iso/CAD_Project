@@ -67,6 +67,10 @@ json PlaneAction::getPlaneState() const {
 }
 
 json PlaneAction::execute(const json& data) {
+    if(manager->get_active_plane()) {
+        throw std::invalid_argument("There is active Plane!");
+    }
+
     if (data[1] == 0 && (!data.is_array() || data.size() != 7)) {
         throw std::invalid_argument("Plane action must contain seven elements");
     }
