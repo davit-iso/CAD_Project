@@ -29,6 +29,9 @@ bool PointAction::checkingPointAction(const json& request, Plane* plane) {
 
 json PointAction::execute(const json& data) {
     if (data[1] == 0) {
+        if(!plane) {
+            throw std::invalid_argument("There isn't any active Plane to create on it Point");
+        }
         if (!checkingPointAction(data, plane)) {
             throw std::invalid_argument("Point isn't on Plane!");
         }

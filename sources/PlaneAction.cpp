@@ -36,8 +36,7 @@ PlaneAction::PlaneAction(Manager* manager) : plane(nullptr), manager(manager) {}
 
 PlaneAction::PlaneAction(Plane& plane) : plane(&plane), manager(nullptr) {}
 
-bool PlaneAction::checkingPlaneAction(const json& data) {
-    if (data.is_array() && data.size() == 7 && data[0] == 0 && data[1] == 0) {
+bool PlaneAction::checkingPlaneAction(const json& data) { 
         Vector3D dir1 = parseVector(data[3]);
         Vector3D dir2 = parseVector(data[4]);
         Vector3D cross_product = parseVector(data[5]);
@@ -46,9 +45,27 @@ bool PlaneAction::checkingPlaneAction(const json& data) {
         bool flag = (dirs_cross == cross_product || dirs_cr_op == cross_product);
         if((dir1.scalar_product(dir2) == 0) && dir1.only_1() && dir2.only_1() && cross_product.only_1() && flag){
             return true;
+        } 
+        else{
+            std::string error_message;
+            if(dir1.scalar_product(dir2) == 0) {
+                error_message = "Direction 1 must contains only 1 component |1|, and other must be 0\n";
+            } 
+            if(!dir1.only_1()) {
+                error_message += "Direction 1 must contains only 1 component |1|, and other must be 0\n";
+            } 
+            if(!dir2.only_1()) {
+                error_message += "Direction 2 must contains only 1 component |1|, and other must be 0\n";
+            } 
+            if(!cross_product.only_1()) {
+                error_message += "Cross product(normal) must contains only 1 component |1|, and other must be 0\n";
+            }  
+            if(flag) {
+                error_message += "Cross product must be perpendicular to Direction 1 and Direction 2\n";
+            }
         }
-    }
-    throw std::invalid_argument("Incorrect input for plane");
+    
+    throw std::invalid_argument("Incorrect input for plane: + " + error_message);
 }
 
 json PlaneAction::getPlaneState() const {
@@ -62,27 +79,11 @@ json PlaneAction::getPlaneState() const {
         {"dir1", plane->get_dir1()},
         {"dir2", plane->get_dir2()},
         {"cross_product", plane->get_cross_pr()},
-        {"plane_type", static_cast<int>(plane->get_plane_type())}
+        //{"plane_type", static_cast<int>(plane->get_plane_type())}
     };
 }
 
 json PlaneAction::execute(const json& data) {
-    if(manager->get_active_plane()) {
-        throw std::invalid_argument("There is active Plane!");
-    }
-
-    if (data[1] == 0 && (!data.is_array() || data.size() != 7)) {
-        throw std::invalid_argument("Plane action must contain seven elements");
-    }
-
-    if (!data[0].is_number_integer() || data[0] != 0 ||
-        !data[1].is_number_integer() || data[1] != 0) {
-        throw std::invalid_argument("Invalid plane action");
-    }
-
-    if (!manager) {
-        throw std::invalid_argument("Manager is not available");
-    }
 
     if(!checkingPlaneAction(data)){
         throw std::invalid_argument("Logic error when was created plane!");
@@ -92,10 +93,6 @@ json PlaneAction::execute(const json& data) {
     const Vector3D dir1 = parseVector(data[3]);
     const Vector3D dir2 = parseVector(data[4]);
     const Vector3D cross_product = parseVector(data[5]);
-
-    if (!data[6].is_number()) {
-        throw std::invalid_argument("Plane size must be a number");
-    }
 
     manager->add_plane(center, data[6].get<double>(), dir1, dir2, cross_product);
 
