@@ -22,5 +22,5 @@ private:
     Plane* plane;
     Manager* manager;
     json getPlaneState() const;
-    bool checkingPlaneAction(const json& request);
+    void checkingPlaneAction(const json& request);
 };

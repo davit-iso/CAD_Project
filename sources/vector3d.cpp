@@ -84,6 +84,23 @@ Vector3D Vector3D::cross_prod(const Vector3D& other) const{
     return Vector3D(x, y, z);
 }
 
+bool Vector3D::check_center(){
+    short count = 0;
+    if(std::abs(m_x) > 1e-10) {
+        ++count;
+    }
+    if(std::abs(m_y) > 1e-10) {
+        ++count;
+    }
+    if(std::abs(m_z) > 1e-10) {
+        ++count;
+    }
+    if(count > 2) {
+        return false;
+    }
+    return true;
+}
+
 Vector3D Vector3D::operator-(){
     return Vector3D(-m_x, -m_y, -m_z);
 }

@@ -39,3 +39,23 @@ TEST(PlaneAction, CreatesPlaneFromRequestData) {
     EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_y(), 0);
     EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_z(), 1);
 }
+
+TEST(PlaneAction, ReturnsNoErrorForValidRequest) {
+    Manager& manager = Manager::getInstance();
+    manager.save_active_plane();
+    ActionDispatcher dispatcher(manager);
+    const json request = {
+        0,
+        0,
+        {1, 1, 0},
+        {1, 0, 0},
+        {0, 1, 0},
+        {0, 0, 1},
+        10
+    };
+
+    const json response = dispatcher.dispatch(request);
+
+    ASSERT_TRUE(response["success"].get<bool>());
+    EXPECT_FALSE(response.contains("error"));
+}

@@ -3,3 +3,12 @@ round_10 ?                              ASECIN KARAS TOXAS
 my_exception                            ISN'T DONE YET
 read me file                            DONE (PARTIALY)
 active_plane in manager                 DONE
+
+
+Plane type
+Delete Action
+Tests(Unit)
+Plane get point
+Plane get line
+Plane get circle
+Plane Action checks

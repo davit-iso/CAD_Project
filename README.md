@@ -87,21 +87,24 @@ npm start -- ws://host:8080
 WS_URL=ws://host:8080 npm start
 ```
 
-At the prompts, enter an action name (`point`, `line`, or `circle`) and its `data` JSON
-object. For example, enter `line` and then `{"operation":"get_length"}` to get
-the current line length. The client sends requests in this format:
+At the prompt, enter a JSON array containing the action and its parameters.
+For example, to create a point at `(3, 5, 4)`, enter:
 
 ```json
-{"action":"line","data":{"operation":"get_length"}}
+[1, 0, [3, 5, 4]]
 ```
 
+Every request must be a JSON array. The client sends the array directly to the
+server.
+
 Responses contain a `success` flag and either a `result` or an `error`.
-Enter `exit` at the action prompt to disconnect.
+Enter `exit` at the request prompt to disconnect.
 
 ### Send requests from a JSON file
 
-For automated requests, edit `client/requests.json`. Each array item contains
-an `action` and its `data` object. From the `client` directory, run:
+For automated requests, edit `client/requests.json`. The file must contain a
+JSON array, and every item must be a request array. From the `client` directory,
+run:
 
 ```sh
 npm run automate
@@ -152,6 +155,10 @@ For Plane Creation - PlaneAction
 [dir2_x, dir2_y, dir2_z] - second direction
 [cross_prod_x, cross_prod_y, cross_prod_z] - cross product(normal)
 size - double size(Plane is square, and size is the edge's size)
+
+1. Center must contains maximum 2 nonzero component and be on the Plane
+2. Direction 1, Direction 2 and Cross Product must contain only 1 component |1|, and other must be 0
+3. Cross product must be perpendicular to Direction 1 and Direction 2
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Rule 2 - If you have an active Plane, you can't create another one or do anything with another Planes. For that, you must save the active Plane.
 ------------------------------------------------------------------------------------------------------------------------------------------------

@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <memory>
 #include <vector>
+#include <stdexcept>
 
 enum PlaneType{
     Front = 1,
@@ -31,7 +32,7 @@ public:
     void add_point(double x, double y, double z);
     void add_line(const Point& start_point, const Point& end_point);
     void add_circle(double x, double y, double z, double radius);
-    Point* get_point_by_id(int id);
+    Point* get_point_by_id(long long id);
     Line* get_line_by_id(long long id);
     Circle* get_circle_by_id(long long id);
     ~Plane() = default;
@@ -47,7 +48,7 @@ private:
     Vector3D dir2;
     Vector3D cross_product;
     double m_size;
-    int m_id;
+    long long m_id;
     static long long id;
 };
 

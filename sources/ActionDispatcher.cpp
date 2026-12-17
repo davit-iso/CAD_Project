@@ -29,55 +29,39 @@ json ActionDispatcher::dispatch(const json& request) {
         if (!request.is_array()) {
             throw std::invalid_argument("Request must be an array");
         }
-        if(manager->get_active_plane()) {
-            throw std::invalid_argument("There is active Plane!");
-        }
 
-        std::string error_message;
-
-        if(request[0] == 0) {
-            if (request[1] == 0) { // Create Plane
+        if(request[0] == 0) {           
+            if (request[1] == 0) {
+                if(manager.get_active_plane()) {
+                    throw std::invalid_argument("There is an active Plane!");
+                }
                 if(request.size() != 7) {
-                    error_message = "Plane's Create action must contain 7 elements!";
-                } else if (!request[2].is_array()) {
-
-                } else if (!request[3].is_array()) {
-
-                } else if (!request[4].is_array()) {
-
-                } else if (!request[5].is_array()) {
-
-                } else if (!request[6].is_number() && request[6] > 0) {
-                    error_message = "Plane's size must be a positive number!";
+                   throw std::invalid_argument("Plane's Create action must contain 7 elements!");
                 } 
+                if (!request[2].is_array() || !request[3].is_array() || !request[4].is_array() || !request[5].is_array() || !request[6].is_number() && request[6] > 0) {
+                    throw std::invalid_argument("Incorrect input for Plane creation!");
+                }
             }
-
-            if(request[1] == 1) { //Save Active
-                if(request.size() != 2) {
-                    error_message = "Plane's Save action must contain 2 elements!";
-                } else if()
+            else if (request[1] == 1 && !manager.get_active_plane()) { 
+                throw std::invalid_argument("There is no active Plane!");
             }
-
-            if(request[1] == 2) { //Select Plane
-                if(request.size() != 2) {
-                    error_message = "Plane's Save action must contain 2 elements!";
-                } 
-            }
-
-            if(request[1] == 3) {//
-
-            }
-
+            else if(request[1] == 2 && request.size() != 2) { 
+                throw std::invalid_argument("Plane's Save action must contain 2 elements!");
+            } 
             response["result"] = PlaneAction(&(this->manager)).execute(request);
-        } else if(request[0] == 1) {
+        }
+        else if(request[0] == 1) {
             response["result"] = PointAction(this->manager.get_active_plane()).execute(request);
-        } else if (request[0] == 2 && manager.get_active_plane()) {
+        }
+        else if (request[0] == 2 && manager.get_active_plane()) {
             response["result"] = LineAction(this->manager.get_active_plane()).execute(request);
-        } else if(request[0] == 3 && manager.get_active_plane()) {
+        }
+        else if(request[0] == 3 && manager.get_active_plane()) {
             response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
-        } else if (request[0] == 4 && manager.get_active_plane()) {
-            //
-        } else {
+        }
+        else if (request[0] == 4 && manager.get_active_plane()) {
+        } 
+        else {
             throw std::invalid_argument("Unknown action: " + request[0].get<int>());
         }
 

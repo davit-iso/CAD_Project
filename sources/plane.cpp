@@ -9,7 +9,15 @@ Plane::Plane() : m_center(Point(0, 0, 0)), m_size(1), dir1(Vector3D(1, 0, 0)), d
 
 Plane::Plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p) : m_plane_type(Front), m_center(center), m_size(size), dir1(direct1), dir2(direct2), cross_product(cross_p) {
     m_id = id++;
-    // որոշել, թե ինչ տեսակի հարթություն է
+    if(cross_p == Vector3D(1, 0, 0)) m_plane_type == Right;
+    else if(cross_p == Vector3D(-1, 0, 0)) m_plane_type == Left;
+    else if(cross_p == Vector3D(0, 1, 0)) m_plane_type == Top;
+    else if(cross_p == Vector3D(0, -1, 0)) m_plane_type == Bottom;
+    else if(cross_p == Vector3D(0, 0, 1)) m_plane_type == Front;
+    else if(cross_p == Vector3D(0, 0, -1)) m_plane_type == Back;
+    else{
+        throw std::logic_error("Wrong cross product");
+    }
 }
 
 double Plane::get_size() const {
@@ -56,6 +64,26 @@ void Plane::add_circle(double x, double y, double z, double radius) {
     circle_objects.push_back(std::make_unique<Circle>(x, y, z, radius));
 }
 
-Point* get_point_by_id(int id);
-Line* get_line_by_id(long long id);
-Circle* get_circle_by_id(long long id);
+Point* Plane::get_point_by_id(long long id) {
+    for(auto &p : point_objects) {
+        if(p->get_id() == id) {
+            return p.get();
+        }
+    }
+}
+
+Line* Plane::get_line_by_id(long long id) {
+        for(auto &l : line_objects) {
+        if(l->get_id() == id) {
+            return l.get();
+        }
+    }
+}
+
+Circle* Plane::get_circle_by_id(long long id) {
+    for(auto &c : circle_objects) {
+        if(c->get_id() == id) {
+            return c.get();
+        }
+    }
+}

@@ -40,32 +40,25 @@ ws.on("close", () => {
 });
 
 function ask() {
-    rl.question("\nAction name (or exit): ", (action) => {
-        action = action.trim();
+    rl.question("\nRequest (JSON array, or exit): ", (input) => {
+        input = input.trim();
 
-        if (action.toLowerCase() === "exit") {
+        if (input.toLowerCase() === "exit") {
             ws.close();
             rl.close();
             return;
         }
 
-        rl.question("Data (JSON): ", (input) => {
-            try {
-                const data = JSON.parse(input);
-                if (data === null || typeof data !== "object" || Array.isArray(data)) {
-                    throw new Error("Data must be a JSON object");
-                }
-
-                const request = {
-                    action: action,
-                    data: data
-                };
-
-                ws.send(JSON.stringify(request));
-            } catch (error) {
-                console.log("Invalid JSON input");
-                ask();
+        try {
+            const request = JSON.parse(input);
+            if (!Array.isArray(request)) {
+                throw new Error("Request must be a JSON array");
             }
-        });
+
+            ws.send(JSON.stringify(request));
+        } catch (error) {
+            console.log(`Invalid request: ${error.message}`);
+            ask();
+        }
     });
 }

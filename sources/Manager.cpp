@@ -51,8 +51,12 @@ void Manager::save_active_plane(){
 
 void Manager::set_active_plane(long long id){
     if(active_plane == nullptr){
-        active_plane = get_plane(id);
-        return;
+        Plane* tmp = get_plane(id);
+        if(tmp) {
+            active_plane = tmp;
+            return;
+        }
+        throw std::logic_error("Wrong ID!");
     }
     throw std::invalid_argument("Save ara active planed");
 }

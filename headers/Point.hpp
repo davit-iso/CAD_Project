@@ -9,7 +9,7 @@ class Point {
 public:
     Point(double x, double y, double z);
     Point(Vector3D const& vector);
-    Point(){};
+    Point() : m_id(0){};
     bool operator==(const Point& p);
     Vector3D get_unit();
 
@@ -24,8 +24,8 @@ public:
 private:
     Vector3D m_vector;
     Plane* parent;
-    static int id;
-    int m_id;
+    static long long id;
+    long long m_id;
 };
 
 #endif

@@ -20,6 +20,7 @@ public:
     double scalar_product(const Vector3D& other) const;
     bool only_1() const;
     Vector3D cross_prod(const Vector3D& other) const;
+    bool check_center();
     static double round_10(double value);
     ~Vector3D() = default;
 private:
