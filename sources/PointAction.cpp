@@ -14,9 +14,16 @@ json PointAction::getPointState() const {
 }
 
 bool PointAction::checkingPointAction(const json& request, Plane* plane) {
+    if(
+        (std::abs(request[2][0].get<double>()) > plane->get_size()/2) ||
+        (std::abs(request[2][1].get<double>()) > plane->get_size()/2) ||
+        (std::abs(request[2][2].get<double>()) > plane->get_size()/2) 
+    ){
+        throw std::out_of_range("The Point is out of the Plane's bounds!");
+    }
     if (request[1] == 0) {
         const Vector3D point(request[2][0], request[2][1], request[2][2]);
-        return point.scalar_product(plane->get_cross_pr()) < 1e-10;
+        return (std::abs(point.scalar_product(plane->get_cross_pr())) < 1e-10);
     }
 
     if (request[1] == 1) {

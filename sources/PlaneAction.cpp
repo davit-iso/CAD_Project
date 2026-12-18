@@ -46,24 +46,26 @@ void PlaneAction::checkingPlaneAction(const json& data) {
         Vector3D dirs_cr_op = -dirs_cross;
         bool flag_center = (center.check_center());
         bool flag = (dirs_cross == cross_product || dirs_cr_op == cross_product);
-        if((!flag_center || dir1.scalar_product(dir2) > 1e-10) || !dir1.only_1() || !dir2.only_1() || !cross_product.only_1() || !flag){
-            throw std::invalid_argument("Read readme again, incorrect input for Plane!");
+        double size = data[6];
+        bool flag_center_cross = (center.scalar_product(cross_product) < 1e-10);
+        if((!flag_center || dir1.scalar_product(dir2) > 1e-10) || !dir1.only_1() || !dir2.only_1() || !cross_product.only_1() || !flag || !flag_center_cross || size > 2000 || size < 100){
+            throw std::invalid_argument("Please, read readme again, incorrect input for Plane!");
         } 
     }
 }
 
 json PlaneAction::getPlaneState() const {
-    if (!plane) {
+    if (!manager->get_active_plane()) {
         throw std::invalid_argument("Plane is not available");
     }
 
     return {
-        {"center", plane->get_center()},
-        {"size", plane->get_size()},
-        {"dir1", plane->get_dir1()},
-        {"dir2", plane->get_dir2()},
-        {"cross_product", plane->get_cross_pr()},
-        //{"plane_type", static_cast<int>(plane->get_plane_type())}
+        {"center", manager->get_active_plane()->get_center()},
+        {"size", manager->get_active_plane()->get_size()},
+        {"dir1", manager->get_active_plane()->get_dir1()},
+        {"dir2", manager->get_active_plane()->get_dir2()},
+        {"cross_product", manager->get_active_plane()->get_cross_pr()},
+        {"ID" , manager->get_active_plane()->get_id()}
     };
 }
 
@@ -80,7 +82,7 @@ json PlaneAction::execute(const json& data) {
 
         try{
             manager->add_plane(center, data[6].get<double>(), dir1, dir2, cross_product);
-            response = {"result","Plane created successfully"};
+            response = {{"result","Plane created successfully"}};
         }
         catch(const std::exception& e){
             throw e;
@@ -89,10 +91,10 @@ json PlaneAction::execute(const json& data) {
 
     else if(data[1] == 1) {
         manager->save_active_plane();
-        if(!manager->get_active_plane()){
-            response = {"result", "The Plane saved successfully"};
+        if(manager->get_active_plane()){
+            throw std::logic_error("Error while saving the plane!");
         }
-        throw std::logic_error("Error while saving the plane!");
+        return response = {{"The Plane saved successfully"}};
     }
 
     else if(data[1] == 2 && data[2].is_number()) {
@@ -101,6 +103,7 @@ json PlaneAction::execute(const json& data) {
         }
         try{
             manager->set_active_plane(data[2]);
+            response = {{"result","Plane selected successfully"}};
         }
         catch(const std::exception& e) {
             throw e;

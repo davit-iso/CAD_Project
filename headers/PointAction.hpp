@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 #include "PointJson.hpp"
+#include <cmath>
 
 using json = nlohmann::json;
 

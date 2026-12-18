@@ -33,7 +33,7 @@ json ActionDispatcher::dispatch(const json& request) {
         if(request[0] == 0) {           
             if (request[1] == 0) {
                 if(manager.get_active_plane()) {
-                    throw std::invalid_argument("There is an active Plane!");
+                    throw std::invalid_argument("There is an active Plane!!!");
                 }
                 if(request.size() != 7) {
                    throw std::invalid_argument("Plane's Create action must contain 7 elements!");
@@ -42,11 +42,11 @@ json ActionDispatcher::dispatch(const json& request) {
                     throw std::invalid_argument("Incorrect input for Plane creation!");
                 }
             }
-            else if (request[1] == 1 && !manager.get_active_plane()) { 
-                throw std::invalid_argument("There is no active Plane!");
+            else if (request[1] == 1 && (!manager.get_active_plane() || request.size() != 2)) { 
+                throw std::invalid_argument("Wrong input for Saving Plane, read readme again, please!");
             }
-            else if(request[1] == 2 && request.size() != 2) { 
-                throw std::invalid_argument("Plane's Save action must contain 2 elements!");
+            else if(request[1] == 2 && (request.size() != 3 || manager.get_active_plane())) { 
+                throw std::invalid_argument("Wrong input for Selecting Plane, read readme again, please!");
             } 
             response["result"] = PlaneAction(&(this->manager)).execute(request);
         }

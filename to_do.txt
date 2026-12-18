@@ -12,3 +12,11 @@ Plane get point
 Plane get line
 Plane get circle
 Plane Action checks
+Valgrind
+ASAN
+Coverage(gcovr)
+Manager remove plane change
+Point creation check each component must be less than the plane's size
+Line check
+Circle check
+Circle Direction

@@ -158,7 +158,8 @@ size - double size(Plane is square, and size is the edge's size)
 
 1. Center must contains maximum 2 nonzero component and be on the Plane
 2. Direction 1, Direction 2 and Cross Product must contain only 1 component |1|, and other must be 0
-3. Cross product must be perpendicular to Direction 1 and Direction 2
+3. Cross product must be perpendicular to Direction 1 and Direction 2, and nonzero component must correspond with center zero component(for scalar product)
+4. Plane size must be in [100, 2000] range
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Rule 2 - If you have an active Plane, you can't create another one or do anything with another Planes. For that, you must save the active Plane.
 ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -169,24 +170,18 @@ If you don't have a Plane, your first created Plane will be active automatically
 [0, 1]
 1 - save [1]
 
+For saving active plane there must be active Plane.
+
 3. ------------Select Plane------------------
 [0, 2, id]
 2 - select [1]
 id - plane for selection [2]
 
-When you create a plane, keep these notes:
-1. Direction 1 must be perpendicular with direction 2, and both with cross product
-2. In direction vectors and cross product must be only 1 component 1 or -1, and others must be 0
-
-
+For selection there must be no active Plane.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Rule 3 - When you create any object or update it, it first will be passed checking, like if Point or Line on Plane, and after that it will be created or updated.
 ------------------------------------------------------------------------------------------------------------------------------------------------
-
-
-When we do any Action, we parse the request, in Action Dispatcher we check if we have an active plane. We check it with our manager, in manager we store our all planes, and on planes we store all our objects(each plane stores his own objects). Then in each Action class we check if logicaly the action is true, and after that we are executing the action. Besides when we want to do with any object with his Action, we are checking if that object is on Active Plane.
-
 
 ----------------------------------------------------
 ----------------POINT ACTION------------------------
@@ -244,6 +239,17 @@ radius - radius size (double) [3]
 [3, 1, id, [x, y, z], radius]
 1 - update circle [1]
 id - what circle to update
+
+
+----------------------------------------------------
+----------------DELETE ACTION-----------------------
+----------------------------------------------------
+
+We can use Delete Action for deleting 2 or more objects on Active Plane.
+
+[4, [id_1, id_2, ...]]
+4 - Delete Action [0]
+[1] - ids' array(if any id isn't belong to Active Plane, we skip that id)
 
 ---------------------------------------------------------------------------
 HINTS
