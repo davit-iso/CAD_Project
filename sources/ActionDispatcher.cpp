@@ -18,16 +18,15 @@ Vector3D parseVector(const json& data) {
 
 ActionDispatcher::ActionDispatcher(Manager& manager) : manager(manager){}
 
-bool ActionDispatcher::checkingDeleteAction(const json& request) {
-    return false;
-}
-
 json ActionDispatcher::dispatch(const json& request) {
     json response;
 
     try {
         if (!request.is_array()) {
             throw std::invalid_argument("Request must be an array");
+        }
+        if (request.size() < 2) {
+            throw std::invalid_argument("Request must contain an action and operation");
         }
 
         if(request[0] == 0) {           
@@ -51,15 +50,50 @@ json ActionDispatcher::dispatch(const json& request) {
             response["result"] = PlaneAction(&(this->manager)).execute(request);
         }
         else if(request[0] == 1) {
-            response["result"] = PointAction(this->manager.get_active_plane()).execute(request);
+            if (!manager.get_active_plane()) {
+                throw std::logic_error("There is no active Plane for this Point action!");
+            }
+
+            Point* tmp = nullptr;
+            if (request[1] == 0 && request.size() != 3) {
+                throw std::invalid_argument("Point creation request must contain 3 elements!");
+            } else if(request[1] == 1 && request.size() == 4){
+                long long p_id = request[2].get<long long>();
+                tmp = manager.get_active_plane()->get_point_by_id(p_id);
+                if(!tmp) {
+                    throw std::invalid_argument("There is no Point with ID - " + std::to_string(p_id) + " on the ACTIVE PLANE!");
+                }
+            } else if(request[1] == 1) {
+                throw std::logic_error("Point update request must contain 4 elements!");
+            }
+            response["result"] = PointAction(this->manager.get_active_plane(), tmp).execute(request);
         }
         else if (request[0] == 2 && manager.get_active_plane()) {
+            if (!manager.get_active_plane()) {
+                throw std::logic_error("There is no active Plane for this Line action!");
+            }
+            Line* tmp = nullptr;
+            if(request[1] == 0 && request.size() != 4){
+                throw std::invalid_argument("Line creation request must contain 4 elements!");
+            } else if(request[1] == 1 && request.size() == 5) {
+                long long p_id = request[2].get<long long>();
+                tmp = manager.get_active_plane()->get_line_by_id(p_id);
+                if(!tmp) {
+                    throw std::invalid_argument("There is no Line with ID - " + std::to_string(p_id) + " on the ACTIVE PLANE!");
+                }
+            } else if(request[1] == 1) {
+                throw std::logic_error("Line update request must contain 5 elements!");
+            }
             response["result"] = LineAction(this->manager.get_active_plane()).execute(request);
         }
         else if(request[0] == 3 && manager.get_active_plane()) {
             response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
         }
-        else if (request[0] == 4 && manager.get_active_plane()) {
+        else if (request[0] == 4) {
+            if (!manager.get_active_plane()) {
+                throw std::logic_error("There is no active Plane for this Delete action!");
+            }
+            response["result"] = DeleteAction(manager.get_active_plane()).execute(request);
         } 
         else {
             throw std::invalid_argument("Unknown action: " + request[0].get<int>());

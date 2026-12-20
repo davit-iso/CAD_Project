@@ -7,15 +7,17 @@ class Plane;
 
 class Circle {
 public:
-    Circle(const Point& c, double r);
-    Circle(double d1, double d2, double d3, double r);
+    Circle(const Point& c, double r, Vector3D norm);
+    Circle(double d1, double d2, double d3, double r, Vector3D norm);
     Circle() = default;
     Point get_center() const;
     double get_rad() const;
     long long get_id() const;
-    bool is_point_on_circle(const Point& p);
-    void update(const Point& p, double r);
-    void update(double d1, double d2, double d3, double r);
+    void update(const Point& p, double r, Vector3D norm);
+    void update(double d1, double d2, double d3, double r, Vector3D norm);
+    void set_parent(Plane* p);
+    Vector3D get_normal() const;
+    Plane* get_parent();
     ~Circle() = default;
 
 private:
@@ -23,6 +25,7 @@ private:
     Plane* parent;
     double m_rad;
     long long m_id;
+    Vector3D normal;
     static long long id;
 };
 

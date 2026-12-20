@@ -5,6 +5,7 @@
 #include "LineAction.hpp"
 #include "CircleAction.hpp"
 #include "PlaneAction.hpp"
+#include "DeleteAction.hpp"
 #include "Manager.hpp"
 #include <exception>
 #include <nlohmann/json.hpp>
@@ -12,7 +13,6 @@
 class ActionDispatcher{
 private:
     Manager& manager;
-    bool checkingDeleteAction(const json& request);
 
 public:
     explicit ActionDispatcher(Manager& manager);

@@ -16,14 +16,20 @@ function validateRequests(requests) {
     }
 
     requests.forEach((request, index) => {
-        if (
-            !Array.isArray(request) ||
-            request.length < 2 ||
-            typeof request[0] !== "number" ||
-            typeof request[1] !== "number"
-        ) {
+        const validDeleteRequest =
+            Array.isArray(request) &&
+            request[0] === 4 &&
+            request.length === 2 &&
+            Array.isArray(request[1]);
+        const validOtherRequest =
+            Array.isArray(request) &&
+            request.length >= 2 &&
+            typeof request[0] === "number" &&
+            typeof request[1] === "number";
+
+        if (!validDeleteRequest && !validOtherRequest) {
             throw new Error(
-                `Request at index ${index} must be an action array with numeric action and operation values`
+                `Request at index ${index} must have numeric action/operation values, or use [4, [IDs]] for DeleteAction`
             );
         }
     });

@@ -5,6 +5,7 @@
 - CMake 3.16 or newer and a C++17 compiler
 - Boost, nlohmann-json, and GoogleTest development packages
 - Node.js and npm for the interactive client
+- gcovr (optional, for code coverage reports)
 
 ## Quick commands
 
@@ -60,6 +61,15 @@ Or run the registered tests with verbose CTest output:
 ```sh
 ctest --test-dir build --output-on-failure --verbose
 ```
+
+The CTest suite also includes a WebSocket integration test. Scenarios are
+listed in `client/integration_scenarios.json`; each scenario starts a fresh
+server process, so planes and objects from other scenarios cannot affect it.
+Steps within one scenario share state and can refer to an ID captured earlier
+with `{"$ref":"name.ID"}`. Install the WebSocket client dependency with
+`npm install` from `client/`; CMake registers the test when Node.js is available.
+The final scenario runs every request in `client/requests.json` in order against
+one fresh server and checks that every request receives a valid response.
 
 ## Run the server and connect the client
 
@@ -120,13 +130,22 @@ npm run automate -- ./other-requests.json ws://host:8080
 Alternatively, set `WS_URL` to select the server while using the default
 `requests.json`.
 
+## Code coverage
 
+Install gcovr, then configure a separate coverage build and run the target:
 
+```sh
+pip install gcovr
+cmake -S . -B build-coverage -DENABLE_COVERAGE=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-coverage --target coverage
+```
 
+The coverage target runs the test suite and creates:
 
+- `build-coverage/coverage/index.html` (HTML report)
+- `build-coverage/coverage/coverage.xml` (XML report)
 
-
-
+The HTML report can be opened directly in a browser.
 
 **********************************************************
 #################------README BY ME------#################
@@ -228,28 +247,34 @@ id - what line to update [2]
 We are remember Rule 1, Rule 3
 
 1. -----Creation-----
-[3, 0, [x, y, z], radius]
+[3, 0, [x, y, z], radius, normal]
 
 3 - Circle Action [0]
 0 - create Circle [1]
 [x, y, z] - center coordinates [2]
 radius - radius size (double) [3]
+normal - required normal perpendicular to the circle and parallel to the active Plane normal [4]
 
 2. -----Update-----
-[3, 1, id, [x, y, z], radius]
+[3, 1, id, [x, y, z], radius, normal]
 1 - update circle [1]
 id - what circle to update
+normal - required normal perpendicular to the circle and parallel to the active Plane normal
 
 
 ----------------------------------------------------
 ----------------DELETE ACTION-----------------------
 ----------------------------------------------------
 
-We can use Delete Action for deleting 2 or more objects on Active Plane.
+Delete Action removes one or more Point, Line, or Circle objects from the active Plane.
 
 [4, [id_1, id_2, ...]]
 4 - Delete Action [0]
-[1] - ids' array(if any id isn't belong to Active Plane, we skip that id)
+[1] - array of object IDs. IDs are looked up in the active Plane's Point, Line,
+	  and Circle collections. IDs not present on the active Plane are skipped.
+
+The response contains `deleted` and `skipped` ID arrays. IDs must be integers,
+and the ID array must not be empty.
 
 ---------------------------------------------------------------------------
 HINTS

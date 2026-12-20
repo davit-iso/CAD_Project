@@ -23,6 +23,6 @@ private:
 
 public:
     explicit PointAction(Point* point);
-    explicit PointAction(Plane* plane);
+    explicit PointAction(Plane* plane, Point* point = nullptr);
     json execute(const json& data) override;
 };

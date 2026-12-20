@@ -12,7 +12,7 @@ TEST(PlaneAction, CreatesPlaneFromRequestData) {
         {1, 0, 0},
         {0, 1, 0},
         {0, 0, 1},
-        10
+        100
     };
 
     const json response = dispatcher.dispatch(request);
@@ -25,7 +25,7 @@ TEST(PlaneAction, CreatesPlaneFromRequestData) {
 
     const Plane* plane = manager.get_active_plane();
     ASSERT_NE(plane, nullptr);
-    EXPECT_DOUBLE_EQ(plane->get_size(), 10);
+    EXPECT_DOUBLE_EQ(plane->get_size(), 100);
     EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_x(), 1);
     EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_y(), 1);
     EXPECT_DOUBLE_EQ(plane->get_center().get_vector().get_z(), 0);
@@ -51,7 +51,7 @@ TEST(PlaneAction, ReturnsNoErrorForValidRequest) {
         {1, 0, 0},
         {0, 1, 0},
         {0, 0, 1},
-        10
+        100
     };
 
     const json response = dispatcher.dispatch(request);

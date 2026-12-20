@@ -1,146 +1,120 @@
 #include "LineJson.hpp"
 #include "LineAction.hpp"
+#include "Plane.hpp"
 #include "PointJson.hpp"
 
+namespace {
+Point parsePoint(const json& data)
+{
+    if (!data.is_array() || data.size() != 3 ||
+        !data[0].is_number() || !data[1].is_number() || !data[2].is_number()) {
+        throw std::invalid_argument("Line endpoints must be arrays of three numbers");
+    }
 
-LineAction::LineAction(Line* line) : line(line) {}
+    return Point(data[0].get<double>(), data[1].get<double>(), data[2].get<double>());
+}
+}
 
-LineAction::LineAction(Plane* plane) : plane(plane) {}
+LineAction::LineAction(Line *line) : line(line) {}
 
-json LineAction::getLineState() const {
+LineAction::LineAction(Plane *plane) : plane(plane) {}
+
+json LineAction::getLineState() const
+{
     return {
+        {"ID", line->get_id()},
         {"p1", line->get_p1()},
         {"p2", line->get_p2()},
         {"length", line->get_lenght()},
-        {"unit", line->get_unit_l()}
-    };
+        {"unit", line->get_unit_l()}};
 }
 
-bool LineAction::checkingLineAction(const json& request) {
+bool LineAction::checkingLineAction(const json &request)
+{
+    if (!plane) {
+        throw std::invalid_argument("There isn't any active Plane to create or update a Line");
+    }
 
-    return false;
+    if (!request.is_array() || request.size() < 4) {
+        throw std::invalid_argument("Invalid Line action request");
+    }
+
+    const int op = request[1].get<int>();
+    const int start_point_index = op == 0 ? 2 : 3;
+    const Point start_point = parsePoint(request[start_point_index]);
+    const Point end_point = parsePoint(request[start_point_index + 1]);
+
+    if (!plane->is_point_on_plane(start_point.get_vector().get_x(),
+                                  start_point.get_vector().get_y(),
+                                  start_point.get_vector().get_z()) ||
+        !plane->is_point_on_plane(end_point.get_vector().get_x(),
+                                  end_point.get_vector().get_y(),
+                                  end_point.get_vector().get_z())) {
+        return false;
+    }
+
+    const double dx = end_point.get_vector().get_x() - start_point.get_vector().get_x();
+    const double dy = end_point.get_vector().get_y() - start_point.get_vector().get_y();
+    const double dz = end_point.get_vector().get_z() - start_point.get_vector().get_z();
+    if (std::sqrt(dx * dx + dy * dy + dz * dz) <= 1e-10) {
+        throw std::invalid_argument("Line endpoints must be different");
+    }
+
+    return true;
 }
 
-json LineAction::execute(const json& data){
-
-    if (!data.contains("operation") || !data["operation"].is_string()) {
-        throw std::invalid_argument(
-            "Missing operation"
-        );
+json LineAction::execute(const json &data)
+{
+    if (!data.is_array() || data.size() < 4 || !data[1].is_number_integer()) {
+        throw std::invalid_argument("Invalid Line action request");
+    }
+    if (!plane) {
+        throw std::invalid_argument("There isn't any active Plane for this Line action");
     }
 
-    std::string operation = data["operation"];
+    const int op = data[1].get<int>();
+    if (op == 0) {
+        if (data.size() != 4) {
+            throw std::invalid_argument("Line creation request must be 4 elements");
+        }
+        if (!checkingLineAction(data)) {
+            throw std::invalid_argument("Line endpoints must be on the active Plane");
+        }
 
-    if (operation == "get_length") {
-        return {
-            {"length", line->get_lenght()}
-        };
+        const Point start_point = parsePoint(data[2]);
+        const Point end_point = parsePoint(data[3]);
+        line = plane->add_line(start_point, end_point);
+        line->set_parent(plane);
+
+        json response = {{"result", "Line created successfully"}};
+        response.update(getLineState());
+        return response;
     }
 
-    // if (operation == "get_length_2p") {
+    if (op == 1) {
+        if (data.size() != 5 || !data[2].is_number_integer()) {
+            throw std::invalid_argument("Line update request must be an integer ID and has two points");
+        }
 
-    //     Point p1 = data.at("p1").get<Point>();
-    //     Point p2 = data.at("p2").get<Point>();
+        const long long line_id = data[2].get<long long>();
+        line = plane ? plane->get_line_by_id(line_id) : nullptr;
+        if (!line) {
+            throw std::invalid_argument("There is no Line with ID - " + std::to_string(line_id) +" on the ACTIVE PLANE!");
+        }
+        if (!checkingLineAction(data)) {
+            throw std::invalid_argument("Line endpoints must be on the active Plane");
+        }
 
-    //     return {
-    //         {"length", line.get_lenght_2p(p1, p2)}
-    //     };
-    // }
+        const Point start_point = parsePoint(data[3]);
+        const Point end_point = parsePoint(data[4]);
+        line->update(start_point.get_vector().get_x(), start_point.get_vector().get_y(),
+                     start_point.get_vector().get_z(), end_point.get_vector().get_x(),
+                     end_point.get_vector().get_y(), end_point.get_vector().get_z());
 
-    if (operation == "get_id") {
-        return getLineState();
+        json response = {{"result", "Line updated successfully"}};
+        response.update(getLineState());
+        return response;
     }
 
-    // if (operation == "is_parallel") {
-
-    //     Line other = data.at("line").get<Line>();
-
-    //     return {
-    //         {"result", line.is_paralel(other)}
-    //     };
-    // }
-
-    // if (operation == "is_point_on_line") {
-
-    //     Point p = data.at("point").get<Point>();
-
-    //     return {
-    //         {"result", line.is_point_on_line(p)}
-    //     };
-    // }
-
-    // if (operation == "is_uxxahayac") {
-
-    //     Line other = data.at("line").get<Line>();
-
-    //     return {
-    //         {"result", line.is_uxxahayac(other)}
-    //     };
-    // }
-
-    // if (operation == "cut_line_coefficients") {
-
-    //     double d1 = data.at("d1").get<double>();
-    //     double d2 = data.at("d2").get<double>();
-    //     double d3 = data.at("d3").get<double>();
-    //     bool flag = data.at("flag").get<bool>();
-
-    //     line.cut_line(d1, d2, d3, flag);
-
-    //     return getLineState();
-    // }
-
-    // if (operation == "extend_coefficients") {
-
-    //     double d1 = data.at("d1").get<double>();
-    //     double d2 = data.at("d2").get<double>();
-    //     double d3 = data.at("d3").get<double>();
-    //     bool flag = data.at("flag").get<bool>();
-
-    //     line.extend(d1, d2, d3, flag);
-
-    //     return getLineState();
-    // }
-
-    // if (operation == "cut_line_point") {
-
-    //     Point p = data.at("point").get<Point>();
-    //     bool flag = data.at("flag").get<bool>();
-
-    //     line.cut_line(p, flag);
-
-    //     return getLineState();
-    // }
-
-    // if (operation == "extend_point") {
-
-    //     Point p = data.at("point").get<Point>();
-    //     bool flag = data.at("flag").get<bool>();
-
-    //     line.extend(p, flag);
-
-    //     return getLineState();
-    // }
-
-    // if (operation == "get_p1") {
-    //     return {
-    //         {"p1", line.get_p1()}
-    //     };
-    // }
-
-    // if (operation == "get_p2") {
-    //     return {
-    //         {"p2", line.get_p2()}
-    //     };
-    // }
-
-    // if (operation == "get_unit_l") {
-    //     return {
-    //         {"unit", line.get_unit_l()}
-    //     };
-    // }
-
-    throw std::invalid_argument(
-        "Unknown Line operation: " + operation
-    );
+    throw std::invalid_argument("Unknown Line operation");
 }

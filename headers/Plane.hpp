@@ -29,12 +29,15 @@ public:
     long long get_id() const;
     PlaneType get_plane_type() const;
     void update();
-    void add_point(double x, double y, double z);
-    void add_line(const Point& start_point, const Point& end_point);
-    void add_circle(double x, double y, double z, double radius);
+    Point* add_point(double x, double y, double z);
+    Line* add_line(const Point& start_point, const Point& end_point);
+    Circle* add_circle(double x, double y, double z, double radius);
+    Circle* add_circle(double x, double y, double z, double radius, Vector3D normal);
     Point* get_point_by_id(long long id);
     Line* get_line_by_id(long long id);
     Circle* get_circle_by_id(long long id);
+    bool remove_object_by_id(long long id);
+    bool is_point_on_plane(double x, double y, double z) const;
     ~Plane() = default;
 
 

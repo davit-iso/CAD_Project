@@ -15,10 +15,12 @@ public:
 
     double get_lenght() const;
     Vector3D get_vector() const;
-    int get_id() const;
+    long long get_id() const;
     bool is_unit();
     void update(double x, double y, double z);
     void update(const Vector3D& vec);
+    Plane* get_parent();
+    void set_parent(Plane* pl);
     ~Point() = default;
 
 private:

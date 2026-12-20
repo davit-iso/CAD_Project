@@ -10,6 +10,24 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(ENABLE_COVERAGE "Enable gcovr code coverage" OFF)
+
+if(ENABLE_COVERAGE)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        message(FATAL_ERROR "Code coverage is supported only with GCC or Clang")
+    endif()
+
+    find_program(GCOVR_EXECUTABLE gcovr)
+    if(NOT GCOVR_EXECUTABLE)
+        message(FATAL_ERROR
+            "gcovr was not found. Install it (for example: pip install gcovr)"
+        )
+    endif()
+
+    add_compile_options(-O0 -g --coverage)
+    add_link_options(--coverage)
+endif()
+
 find_package(Boost REQUIRED)
 find_package(Threads REQUIRED)
 find_package(nlohmann_json REQUIRED)
@@ -58,3 +76,33 @@ include(GoogleTest)
 gtest_discover_tests(tests_runner
     EXTRA_ARGS --gtest_color=yes
 )
+
+find_program(NODE_EXECUTABLE NAMES node nodejs)
+if(NODE_EXECUTABLE)
+    add_test(
+        NAME websocket_integration
+        COMMAND ${NODE_EXECUTABLE}
+            "${PROJECT_SOURCE_DIR}/client/integration_test.js"
+            "$<TARGET_FILE:server>"
+            "${PROJECT_SOURCE_DIR}/client/integration_scenarios.json"
+    )
+    set_tests_properties(websocket_integration PROPERTIES TIMEOUT 90)
+else()
+    message(STATUS "Node.js not found; WebSocket integration test will not be registered")
+endif()
+
+if(ENABLE_COVERAGE)
+    add_custom_target(coverage
+        COMMAND ${CMAKE_COMMAND}
+            -DTEST_RUNNER=$<TARGET_FILE:tests_runner>
+            -DGCOVR_EXECUTABLE=${GCOVR_EXECUTABLE}
+            -DPROJECT_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+            -DCOVERAGE_DIR=${CMAKE_BINARY_DIR}/coverage
+            -DOBJECT_DIRECTORY=CMakeFiles/project_lib.dir
+            -DBUILD_DIRECTORY=${CMAKE_BINARY_DIR}
+            -P ${PROJECT_SOURCE_DIR}/cmake/generate_coverage.cmake
+        DEPENDS tests_runner
+        COMMENT "Running tests and generating gcovr coverage reports"
+        USES_TERMINAL
+    )
+endif()

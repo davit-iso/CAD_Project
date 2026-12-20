@@ -1,0 +1,8 @@
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/project_lib.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/server.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/tests_runner.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/run_tests.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/coverage.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/test.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/edit_cache.dir
+/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles/rebuild_cache.dir

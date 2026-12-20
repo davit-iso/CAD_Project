@@ -5,18 +5,20 @@ read me file                            DONE (PARTIALY)
 active_plane in manager                 DONE
 
 
-Plane type
-Delete Action
+Plane type                                                                  DONE
+Delete Action                                                   
 Tests(Unit)
-Plane get point
-Plane get line
-Plane get circle
-Plane Action checks
-Valgrind
+Plane get point                                                             DONE
+Plane get line                                                              DONE
+Plane get circle                                                            DONE
+Plane Action checks                                                         DONE
+Valgrind                                                                    DONE
 ASAN
-Coverage(gcovr)
-Manager remove plane change
-Point creation check each component must be less than the plane's size
-Line check
-Circle check
-Circle Direction
+Coverage(gcovr)                                                             DONE
+Manager remove plane change                                                 DONE
+Point creation check each component must be less than the plane's size      DONE
+LineAction                                                                  DONE
+CircleAction                                                                DONE
+Line check                                                                  DONE
+Circle check                                                                DONE
+Circle Direction                                                            DONE

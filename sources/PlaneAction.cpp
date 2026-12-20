@@ -37,7 +37,15 @@ PlaneAction::PlaneAction(Manager* manager) : plane(nullptr), manager(manager) {}
 PlaneAction::PlaneAction(Plane& plane) : plane(&plane), manager(nullptr) {}
 
 void PlaneAction::checkingPlaneAction(const json& data) { 
+    if (!data.is_array() || data.size() < 2 || !data[1].is_number_integer()) {
+        throw std::invalid_argument("Invalid Plane action request");
+    }
+
     if(data[1] == 0) {
+        if (data.size() != 7 || !data[6].is_number()) {
+            throw std::invalid_argument("Plane creation request must contain center, directions, normal, and size");
+        }
+
         Vector3D center = parseVector(data[2]);
         Vector3D dir1 = parseVector(data[3]);
         Vector3D dir2 = parseVector(data[4]);
@@ -85,7 +93,7 @@ json PlaneAction::execute(const json& data) {
             response = {{"result","Plane created successfully"}};
         }
         catch(const std::exception& e){
-            throw e;
+            throw;
         }
     }
 
@@ -94,7 +102,7 @@ json PlaneAction::execute(const json& data) {
         if(manager->get_active_plane()){
             throw std::logic_error("Error while saving the plane!");
         }
-        return response = {{"The Plane saved successfully"}};
+        return response = {"The Plane saved successfully"};
     }
 
     else if(data[1] == 2 && data[2].is_number()) {
@@ -106,7 +114,7 @@ json PlaneAction::execute(const json& data) {
             response = {{"result","Plane selected successfully"}};
         }
         catch(const std::exception& e) {
-            throw e;
+            throw;
         }
     }
     response.update(getPlaneState());

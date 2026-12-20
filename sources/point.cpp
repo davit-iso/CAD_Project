@@ -27,7 +27,7 @@ Vector3D Point::get_vector()const{
     return m_vector;
 }
 
-int Point::get_id() const{
+long long Point::get_id() const{
     return m_id;
 }
 
@@ -37,6 +37,14 @@ bool Point::is_unit(){
 
 void Point::update(double x, double y, double z){
     m_vector.update(x, y, z);
+}
+
+Plane* Point::get_parent() {
+    return parent;
+}
+
+void Point::set_parent(Plane* pl) {
+    parent = pl;
 }
 
 void Point::update(const Vector3D& vec){

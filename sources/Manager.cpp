@@ -26,15 +26,18 @@ Plane* Manager::get_plane(long long id) {
 void Manager::remove_plane(long long id) {
     for(auto it = planes.begin(); it != planes.end(); ++it) {
         if ((*it)->get_id() == id) {
-            if(planes.size() > 1){
-                if(it == planes.end() - 1){
-                    active_plane = (--it)->get();
-                } else {
-                    active_plane = (planes.end() - 1)->get();
-                }
-            } else {
+            if(it->get() ==  active_plane){
                 active_plane = nullptr;
             }
+            // if(planes.size() > 1){
+            //     if(it == planes.end() - 1){
+            //         active_plane = (--it)->get();
+            //     } else {
+            //         active_plane = (planes.end() - 1)->get();
+            //     }
+            // } else {
+            //     active_plane = nullptr;
+            // }
             planes.erase(it);
             return;
         }

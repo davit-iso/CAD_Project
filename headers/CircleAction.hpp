@@ -2,7 +2,7 @@
 
 #include "Action.hpp"
 #include "Circle.hpp"
-#include "CircleJson.hpp"
+#include "PointJson.hpp"
 
 #include <nlohmann/json.hpp>
 #include <stdexcept>
