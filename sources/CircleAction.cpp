@@ -79,7 +79,9 @@ bool CircleAction::checkingCircleAction(const json& request) {
         return false;
     }
 
-    if(std::abs(coordinates.get_x()) + radius < plane_size / 2 && std::abs(coordinates.get_y()) + radius < plane_size / 2 && std::abs(coordinates.get_z()) + radius < plane_size /2)
+
+    if(std::abs(coordinates.get_x()) + radius < plane_size / 2 && std::abs(coordinates.get_y()) + radius < plane_size / 2 && std::abs(coordinates.get_z()) + radius < plane_size /2
+    && plane->is_point_on_plane(coordinates.get_x(), coordinates.get_y(), coordinates.get_z()))
     {
         return true;
     }

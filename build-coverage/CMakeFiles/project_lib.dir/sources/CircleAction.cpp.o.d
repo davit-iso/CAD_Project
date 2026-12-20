@@ -290,5 +290,7 @@ CMakeFiles/project_lib.dir/sources/CircleAction.cpp.o: \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Circle.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Point.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Vector3D.hpp \
- /home/davit/Desktop/projects/C++/CAD_Project/headers/CircleJson.hpp \
- /home/davit/Desktop/projects/C++/CAD_Project/headers/PointJson.hpp
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/PointJson.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Plane.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Line.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Circle.hpp

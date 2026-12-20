@@ -296,12 +296,12 @@ CMakeFiles/project_lib.dir/sources/Server.cpp.o: \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Line.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/CircleAction.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Circle.hpp \
- /home/davit/Desktop/projects/C++/CAD_Project/headers/CircleJson.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/PlaneAction.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Plane.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Line.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Circle.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Manager.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/DeleteAction.hpp \
  /usr/include/boost/beast/core.hpp \
  /usr/include/boost/beast/core/detail/config.hpp \
  /usr/include/boost/config.hpp /usr/include/boost/config/user.hpp \

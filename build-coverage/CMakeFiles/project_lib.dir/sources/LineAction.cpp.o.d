@@ -291,4 +291,7 @@ CMakeFiles/project_lib.dir/sources/LineAction.cpp.o: \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/Vector3D.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/PointJson.hpp \
  /home/davit/Desktop/projects/C++/CAD_Project/headers/LineAction.hpp \
- /home/davit/Desktop/projects/C++/CAD_Project/headers/Action.hpp
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Action.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Plane.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Line.hpp \
+ /home/davit/Desktop/projects/C++/CAD_Project/headers/Circle.hpp

@@ -29,8 +29,12 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/davit/Desktop/projects/C++/CAD_Project/tests/*.cpp")
 set(OLD_GLOB
   "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle.cpp"
+  "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle_action.cpp"
+  "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_delete_action.cpp"
   "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_line.cpp"
+  "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_line_action.cpp"
   "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_action.cpp"
+  "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_geometry.cpp"
   "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_point.cpp"
   "/home/davit/Desktop/projects/C++/CAD_Project/tests/test_vector3d.cpp"
   )

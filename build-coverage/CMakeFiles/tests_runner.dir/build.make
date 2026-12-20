@@ -83,10 +83,38 @@ CMakeFiles/tests_runner.dir/tests/test_circle.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_circle.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle.cpp -o CMakeFiles/tests_runner.dir/tests/test_circle.cpp.s
 
+CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o: CMakeFiles/tests_runner.dir/flags.make
+CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle_action.cpp
+CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle_action.cpp
+
+CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle_action.cpp > CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.i
+
+CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_circle_action.cpp -o CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.s
+
+CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o: CMakeFiles/tests_runner.dir/flags.make
+CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_delete_action.cpp
+CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_delete_action.cpp
+
+CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/davit/Desktop/projects/C++/CAD_Project/tests/test_delete_action.cpp > CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.i
+
+CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_delete_action.cpp -o CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.s
+
 CMakeFiles/tests_runner.dir/tests/test_line.cpp.o: CMakeFiles/tests_runner.dir/flags.make
 CMakeFiles/tests_runner.dir/tests/test_line.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line.cpp
 CMakeFiles/tests_runner.dir/tests/test_line.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_line.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_line.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_line.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_line.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_line.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line.cpp
 
 CMakeFiles/tests_runner.dir/tests/test_line.cpp.i: cmake_force
@@ -97,10 +125,24 @@ CMakeFiles/tests_runner.dir/tests/test_line.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_line.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line.cpp -o CMakeFiles/tests_runner.dir/tests/test_line.cpp.s
 
+CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o: CMakeFiles/tests_runner.dir/flags.make
+CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line_action.cpp
+CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line_action.cpp
+
+CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line_action.cpp > CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.i
+
+CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_line_action.cpp -o CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.s
+
 CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o: CMakeFiles/tests_runner.dir/flags.make
 CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_action.cpp
 CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_action.cpp
 
 CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.i: cmake_force
@@ -111,10 +153,24 @@ CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_action.cpp -o CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.s
 
+CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o: CMakeFiles/tests_runner.dir/flags.make
+CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_geometry.cpp
+CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_geometry.cpp
+
+CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_geometry.cpp > CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.i
+
+CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/davit/Desktop/projects/C++/CAD_Project/tests/test_plane_geometry.cpp -o CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.s
+
 CMakeFiles/tests_runner.dir/tests/test_point.cpp.o: CMakeFiles/tests_runner.dir/flags.make
 CMakeFiles/tests_runner.dir/tests/test_point.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_point.cpp
 CMakeFiles/tests_runner.dir/tests/test_point.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_point.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_point.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_point.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_point.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_point.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_point.cpp
 
 CMakeFiles/tests_runner.dir/tests/test_point.cpp.i: cmake_force
@@ -128,7 +184,7 @@ CMakeFiles/tests_runner.dir/tests/test_point.cpp.s: cmake_force
 CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o: CMakeFiles/tests_runner.dir/flags.make
 CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o: /home/davit/Desktop/projects/C++/CAD_Project/tests/test_vector3d.cpp
 CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o: CMakeFiles/tests_runner.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o -MF CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o.d -o CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o -c /home/davit/Desktop/projects/C++/CAD_Project/tests/test_vector3d.cpp
 
 CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.i: cmake_force
@@ -142,8 +198,12 @@ CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.s: cmake_force
 # Object files for target tests_runner
 tests_runner_OBJECTS = \
 "CMakeFiles/tests_runner.dir/tests/test_circle.cpp.o" \
+"CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o" \
+"CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o" \
 "CMakeFiles/tests_runner.dir/tests/test_line.cpp.o" \
+"CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o" \
 "CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o" \
+"CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o" \
 "CMakeFiles/tests_runner.dir/tests/test_point.cpp.o" \
 "CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o"
 
@@ -151,8 +211,12 @@ tests_runner_OBJECTS = \
 tests_runner_EXTERNAL_OBJECTS =
 
 tests_runner: CMakeFiles/tests_runner.dir/tests/test_circle.cpp.o
+tests_runner: CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o
+tests_runner: CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o
 tests_runner: CMakeFiles/tests_runner.dir/tests/test_line.cpp.o
+tests_runner: CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o
 tests_runner: CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.o
+tests_runner: CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o
 tests_runner: CMakeFiles/tests_runner.dir/tests/test_point.cpp.o
 tests_runner: CMakeFiles/tests_runner.dir/tests/test_vector3d.cpp.o
 tests_runner: CMakeFiles/tests_runner.dir/build.make
@@ -161,7 +225,7 @@ tests_runner: /usr/local/lib/libgtest.a
 tests_runner: /usr/local/lib/libgtest_main.a
 tests_runner: /usr/local/lib/libgtest.a
 tests_runner: CMakeFiles/tests_runner.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable tests_runner"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable tests_runner"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tests_runner.dir/link.txt --verbose=$(VERBOSE)
 	/usr/bin/cmake -D TEST_TARGET=tests_runner -D TEST_EXECUTABLE=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/tests_runner -D TEST_EXECUTOR= -D TEST_WORKING_DIR=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage -D TEST_EXTRA_ARGS=--gtest_color=yes -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=tests_runner_TESTS -D CTEST_FILE=/home/davit/Desktop/projects/C++/CAD_Project/build-coverage/tests_runner[1]_tests.cmake -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.28/Modules/GoogleTestAddTests.cmake
 

@@ -552,6 +552,54 @@ tests/test_circle.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_circle.cpp.s
 .PHONY : tests/test_circle.cpp.s
 
+tests/test_circle_action.o: tests/test_circle_action.cpp.o
+.PHONY : tests/test_circle_action.o
+
+# target to build an object file
+tests/test_circle_action.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o
+.PHONY : tests/test_circle_action.cpp.o
+
+tests/test_circle_action.i: tests/test_circle_action.cpp.i
+.PHONY : tests/test_circle_action.i
+
+# target to preprocess a source file
+tests/test_circle_action.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.i
+.PHONY : tests/test_circle_action.cpp.i
+
+tests/test_circle_action.s: tests/test_circle_action.cpp.s
+.PHONY : tests/test_circle_action.s
+
+# target to generate assembly for a file
+tests/test_circle_action.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.s
+.PHONY : tests/test_circle_action.cpp.s
+
+tests/test_delete_action.o: tests/test_delete_action.cpp.o
+.PHONY : tests/test_delete_action.o
+
+# target to build an object file
+tests/test_delete_action.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o
+.PHONY : tests/test_delete_action.cpp.o
+
+tests/test_delete_action.i: tests/test_delete_action.cpp.i
+.PHONY : tests/test_delete_action.i
+
+# target to preprocess a source file
+tests/test_delete_action.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.i
+.PHONY : tests/test_delete_action.cpp.i
+
+tests/test_delete_action.s: tests/test_delete_action.cpp.s
+.PHONY : tests/test_delete_action.s
+
+# target to generate assembly for a file
+tests/test_delete_action.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.s
+.PHONY : tests/test_delete_action.cpp.s
+
 tests/test_line.o: tests/test_line.cpp.o
 .PHONY : tests/test_line.o
 
@@ -576,6 +624,30 @@ tests/test_line.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_line.cpp.s
 .PHONY : tests/test_line.cpp.s
 
+tests/test_line_action.o: tests/test_line_action.cpp.o
+.PHONY : tests/test_line_action.o
+
+# target to build an object file
+tests/test_line_action.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.o
+.PHONY : tests/test_line_action.cpp.o
+
+tests/test_line_action.i: tests/test_line_action.cpp.i
+.PHONY : tests/test_line_action.i
+
+# target to preprocess a source file
+tests/test_line_action.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.i
+.PHONY : tests/test_line_action.cpp.i
+
+tests/test_line_action.s: tests/test_line_action.cpp.s
+.PHONY : tests/test_line_action.s
+
+# target to generate assembly for a file
+tests/test_line_action.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_line_action.cpp.s
+.PHONY : tests/test_line_action.cpp.s
+
 tests/test_plane_action.o: tests/test_plane_action.cpp.o
 .PHONY : tests/test_plane_action.o
 
@@ -599,6 +671,30 @@ tests/test_plane_action.s: tests/test_plane_action.cpp.s
 tests/test_plane_action.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_plane_action.cpp.s
 .PHONY : tests/test_plane_action.cpp.s
+
+tests/test_plane_geometry.o: tests/test_plane_geometry.cpp.o
+.PHONY : tests/test_plane_geometry.o
+
+# target to build an object file
+tests/test_plane_geometry.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.o
+.PHONY : tests/test_plane_geometry.cpp.o
+
+tests/test_plane_geometry.i: tests/test_plane_geometry.cpp.i
+.PHONY : tests/test_plane_geometry.i
+
+# target to preprocess a source file
+tests/test_plane_geometry.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.i
+.PHONY : tests/test_plane_geometry.cpp.i
+
+tests/test_plane_geometry.s: tests/test_plane_geometry.cpp.s
+.PHONY : tests/test_plane_geometry.s
+
+# target to generate assembly for a file
+tests/test_plane_geometry.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests_runner.dir/build.make CMakeFiles/tests_runner.dir/tests/test_plane_geometry.cpp.s
+.PHONY : tests/test_plane_geometry.cpp.s
 
 tests/test_point.o: tests/test_point.cpp.o
 .PHONY : tests/test_point.o
@@ -707,12 +803,24 @@ help:
 	@echo "... tests/test_circle.o"
 	@echo "... tests/test_circle.i"
 	@echo "... tests/test_circle.s"
+	@echo "... tests/test_circle_action.o"
+	@echo "... tests/test_circle_action.i"
+	@echo "... tests/test_circle_action.s"
+	@echo "... tests/test_delete_action.o"
+	@echo "... tests/test_delete_action.i"
+	@echo "... tests/test_delete_action.s"
 	@echo "... tests/test_line.o"
 	@echo "... tests/test_line.i"
 	@echo "... tests/test_line.s"
+	@echo "... tests/test_line_action.o"
+	@echo "... tests/test_line_action.i"
+	@echo "... tests/test_line_action.s"
 	@echo "... tests/test_plane_action.o"
 	@echo "... tests/test_plane_action.i"
 	@echo "... tests/test_plane_action.s"
+	@echo "... tests/test_plane_geometry.o"
+	@echo "... tests/test_plane_geometry.i"
+	@echo "... tests/test_plane_geometry.s"
 	@echo "... tests/test_point.o"
 	@echo "... tests/test_point.i"
 	@echo "... tests/test_point.s"

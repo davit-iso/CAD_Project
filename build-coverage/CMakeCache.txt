@@ -213,6 +213,9 @@ GCOVR_EXECUTABLE:FILEPATH=/usr/bin/gcovr
 //The directory containing a CMake configuration file for GTest.
 GTest_DIR:PATH=/usr/local/lib/cmake/GTest
 
+//Path to a program.
+NODE_EXECUTABLE:FILEPATH=/usr/bin/node
+
 //The directory containing a CMake configuration file for boost_headers.
 boost_headers_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/boost_headers-1.83.0
 

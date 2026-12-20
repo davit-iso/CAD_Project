@@ -126,7 +126,7 @@ bool Plane::remove_object_by_id(long long id) {
 }
 
 bool Plane::is_point_on_plane(double x, double y, double z) const{
-    return (std::abs(x) < m_size / 2 && std::abs(y) < m_size && std::abs(z) < m_size/2) && 
+    return (std::abs(x) < m_size / 2 && std::abs(y) < m_size / 2 && std::abs(z) < m_size/2) && 
            (std::abs(x * cross_product.get_x() + y * cross_product.get_y() + z * cross_product.get_z()) < 1e-10);
 
 }
