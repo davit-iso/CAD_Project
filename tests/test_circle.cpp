@@ -12,10 +12,10 @@ TEST(CircleTestGetCenter, t1) {
     EXPECT_TRUE(Vector3D(12, 23, 34) == circle.get_center().get_vector());
 }
 
-// TEST(CircleTestGetID, t1) {
-//     Circle circle(12, 23, 34, 5, Vector3D(1, 1, 2));
-//     EXPECT_EQ(4000000003, circle.get_id());
-// }
+TEST(CircleTestGetID, t1) {
+    Circle circle(12, 23, 34, 5, Vector3D(1, 1, 2));
+    EXPECT_EQ(4000000003, circle.get_id());
+}
 
 TEST(CircleTestUpdateCenter, t1) {
     Circle circle(12, 23, 34, 5, Vector3D(1, 1, 2));

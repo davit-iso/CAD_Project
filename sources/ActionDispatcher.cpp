@@ -29,7 +29,7 @@ json ActionDispatcher::dispatch(const json& request) {
             throw std::invalid_argument("Request must contain an action and operation");
         }
 
-        if(request[0] == 0) {           
+        if(request[0].get<int>() == 0 && request[1].is_number_integer()) {           
             if (request[1] == 0) {
                 if(manager.get_active_plane()) {
                     throw std::invalid_argument("There is an active Plane!!!");

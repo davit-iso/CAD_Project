@@ -374,4 +374,5 @@ CMakeFiles/tests_runner.dir/tests/test_delete_action.cpp.o: \
  /home/davis/CAD_Project/headers/Point.hpp \
  /home/davis/CAD_Project/headers/Vector3D.hpp \
  /home/davis/CAD_Project/headers/Circle.hpp \
+ /home/davis/CAD_Project/headers/Manager.hpp \
  /home/davis/CAD_Project/headers/Plane.hpp

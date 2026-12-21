@@ -1,10 +1,10 @@
-Start testing: Dec 21 13:26 +04
+Start testing: Dec 21 14:32 +04
 ----------------------------------------------------------
 35/35 Testing: websocket_integration
 35/35 Test: websocket_integration
 Command: "/usr/bin/node" "/home/davis/CAD_Project/client/integration_test.js" "/home/davis/CAD_Project/build-asan/server" "/home/davis/CAD_Project/client/integration_scenarios.json"
 Directory: /home/davis/CAD_Project/build-asan
-"websocket_integration" start time: Dec 21 13:26 +04
+"websocket_integration" start time: Dec 21 14:32 +04
 Output:
 ----------------------------------------------------------
 Integration scenario passed: plane save and select (4 requests: 3 successful, 1 rejected).
@@ -20,11 +20,11 @@ Integration scenario passed: reject invalid geometry and missing IDs (5 requests
 Integration scenario passed: all requests subset with negative cases (25 requests: 11 successful, 14 rejected).
 All 11 integration scenarios passed.
 <end of output>
-Test time =   3.37 sec
+Test time =   3.40 sec
 ----------------------------------------------------------
 Test Passed.
-"websocket_integration" end time: Dec 21 13:26 +04
+"websocket_integration" end time: Dec 21 14:32 +04
 "websocket_integration" time elapsed: 00:00:03
 ----------------------------------------------------------
 
-End testing: Dec 21 13:26 +04
+End testing: Dec 21 14:32 +04

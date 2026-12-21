@@ -71,4 +71,5 @@ json DeleteAction::execute(const json& data) {
 			{"skipped planes", skipped}
 		};
 	}
+    throw std::invalid_argument("Unknown Delete operation");
 }

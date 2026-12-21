@@ -302,4 +302,5 @@ CMakeFiles/project_lib.dir/sources/DeleteAction.cpp.o: \
  /home/davis/CAD_Project/headers/Line.hpp \
  /home/davis/CAD_Project/headers/Point.hpp \
  /home/davis/CAD_Project/headers/Vector3D.hpp \
- /home/davis/CAD_Project/headers/Circle.hpp
+ /home/davis/CAD_Project/headers/Circle.hpp \
+ /home/davis/CAD_Project/headers/Manager.hpp

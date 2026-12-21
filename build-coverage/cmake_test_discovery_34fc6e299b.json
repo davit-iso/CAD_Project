@@ -1,7 +1,51 @@
 {
-  "tests": 30,
+  "tests": 38,
   "name": "AllTests",
   "testsuites": [
+    {
+      "name": "CircleTestGetRadius",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_circle.cpp",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "name": "CircleTestGetCenter",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_circle.cpp",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "name": "CircleTestGetID",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_circle.cpp",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "name": "CircleTestUpdateCenter",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_circle.cpp",
+          "line": 20
+        }
+      ]
+    },
     {
       "name": "CircleAction",
       "tests": 3,
@@ -14,12 +58,12 @@
         {
           "name": "RejectsInvalidCenterAndRadius",
           "file": "\/home\/davis\/CAD_Project\/tests\/test_circle_action.cpp",
-          "line": 30
+          "line": 29
         },
         {
           "name": "RejectsCircleExtendingBeyondPlaneSquare",
           "file": "\/home\/davis\/CAD_Project\/tests\/test_plane_geometry.cpp",
-          "line": 24
+          "line": 22
         }
       ]
     },
@@ -35,7 +79,51 @@
         {
           "name": "RejectsMalformedDeleteRequests",
           "file": "\/home\/davis\/CAD_Project\/tests\/test_delete_action.cpp",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "name": "LineTestGetPoint",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_line.cpp",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "name": "LineGetUnit",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_line.cpp",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "name": "LineTestSetParent",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_line.cpp",
           "line": 26
+        }
+      ]
+    },
+    {
+      "name": "LineTestUpdate",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "t1",
+          "file": "\/home\/davis\/CAD_Project\/tests\/test_line.cpp",
+          "line": 35
         }
       ]
     },
@@ -83,7 +171,7 @@
         {
           "name": "AppliesSquareBoundsToRotatedPlaneAxes",
           "file": "\/home\/davis\/CAD_Project\/tests\/test_plane_geometry.cpp",
-          "line": 15
+          "line": 14
         }
       ]
     },

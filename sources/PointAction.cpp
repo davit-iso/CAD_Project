@@ -34,13 +34,6 @@ bool PointAction::checkingPointAction(const json &request, Plane *plane)
     double tmp_plane_half_size = plane->get_size() / 2;
     Vector3D plane_norm = plane->get_cross_pr();
 
-    // if(tmp_x < tmp_plane_half_size && tmp_y < tmp_plane_half_size && tmp_z < tmp_plane_half_size &&
-    //     (std::abs(plane_norm.get_x() * tmp_x + plane_norm.get_y() * tmp_y + plane_norm.get_z() * tmp_z) < 1e-10)
-    // ){
-    //     return true;
-    // }
-    // return false;
-
     if(plane->is_point_on_plane(tmp_x, tmp_y, tmp_z)){
         return true;
     }

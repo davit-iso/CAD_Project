@@ -84,7 +84,7 @@ json PlaneAction::execute(const json& data) {
     checkingPlaneAction(data);
 
     if(data[1] == 0) {
-        const Point center = parsePoint(data[2]);
+        const Point center = parsePoint(data[2]); 
         const Vector3D dir1 = parseVector(data[3]);
         const Vector3D dir2 = parseVector(data[4]);
         const Vector3D cross_product = parseVector(data[5]);
