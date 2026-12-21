@@ -89,11 +89,11 @@ json ActionDispatcher::dispatch(const json& request) {
         else if(request[0] == 3 && manager.get_active_plane()) {
             response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
         }
-        else if (request[0] == 4) {
-            if (!manager.get_active_plane()) {
+        else if (request[0] == 4 || request[0] == 5 && request.size() == 2) {
+            if (!manager.get_active_plane() && request[0] == 4) {
                 throw std::logic_error("There is no active Plane for this Delete action!");
             }
-            response["result"] = DeleteAction(manager.get_active_plane()).execute(request);
+            response["result"] = DeleteAction(manager.get_active_plane(), &manager).execute(request);
         } 
         else {
             throw std::invalid_argument("Unknown action: " + request[0].get<int>());

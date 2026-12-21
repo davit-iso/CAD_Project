@@ -23,7 +23,7 @@ Plane* Manager::get_plane(long long id) {
     return nullptr;
 }
 
-void Manager::remove_plane(long long id) {
+bool Manager::remove_plane(long long id) {
     for(auto it = planes.begin(); it != planes.end(); ++it) {
         if ((*it)->get_id() == id) {
             if(it->get() ==  active_plane){
@@ -39,9 +39,10 @@ void Manager::remove_plane(long long id) {
             //     active_plane = nullptr;
             // }
             planes.erase(it);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 Plane* Manager::get_active_plane(){

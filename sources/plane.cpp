@@ -4,7 +4,7 @@
 
 long long Plane::id = 6000000001;
 
-Plane::Plane() : m_center(Point(0, 0, 0)), m_size(1), dir1(Vector3D(1, 0, 0)), dir2(Vector3D(0, 1, 0)), cross_product(Vector3D(0, 0, 1)) {
+Plane::Plane() : m_center(Point(0, 0, 0)), m_size(101), dir1(Vector3D(1, 0, 0)), dir2(Vector3D(0, 1, 0)), cross_product(Vector3D(0, 0, 1)) {
     m_plane_type = Front;
     m_id =id++;
 }

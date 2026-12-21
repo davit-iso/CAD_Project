@@ -47,6 +47,45 @@ cmake --build build --parallel
 This builds the server (`build/server`) and test runner
 (`build/tests_runner`).
 
+## AddressSanitizer
+
+Configure a separate debug build with AddressSanitizer enabled:
+
+```sh
+cmake -S . -B build-asan \
+  -DENABLE_ASAN=ON \
+  -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-asan --parallel
+```
+
+Run the GoogleTest suite under AddressSanitizer:
+
+```sh
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+  build-asan/tests_runner --gtest_color=yes
+```
+
+Run the WebSocket integration test under AddressSanitizer:
+
+```sh
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+  ctest --test-dir build-asan --output-on-failure \
+  -R '^websocket_integration$'
+```
+
+Run the complete CTest suite under AddressSanitizer:
+
+```sh
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+  ctest --test-dir build-asan --output-on-failure
+```
+
+To run the server directly under AddressSanitizer:
+
+```sh
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 build-asan/server 8080
+```
+
 ## Run tests
 
 Run the test runner directly to see GoogleTest's green/red status markers
@@ -556,6 +595,7 @@ Circle update examples
 
 Delete Action removes one or more Point, Line, or Circle objects from the active Plane.
 
+1.Deleting objects on current Plane
 [4, [id_1, id_2, ...]]
 4 - Delete Action [0]
 [1] - array of object IDs. IDs are looked up in the active Plane's Point, Line,
@@ -585,6 +625,9 @@ Delete elements examples
     "success": false
 }
 ---------------------------------------------------------------------------
+
+2.Deleting Planes
+[5, [plane_id_1, plane_id_2, ...]]
 
 
 ---------------------------------------------------------------------------

@@ -12,7 +12,7 @@ public:
     Manager& operator=(const Manager&) = delete;
     static Manager& getInstance();
     void add_plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p);
-    void remove_plane(long long id);
+    bool remove_plane(long long id);
     Plane* get_plane(long long id);
     Plane* get_active_plane();
     void save_active_plane();

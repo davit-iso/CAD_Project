@@ -18,7 +18,7 @@ function validateRequests(requests) {
     requests.forEach((request, index) => {
         const validDeleteRequest =
             Array.isArray(request) &&
-            request[0] === 4 &&
+            (request[0] === 4 || request[0] === 5) &&
             request.length === 2 &&
             Array.isArray(request[1]);
         const validOtherRequest =
@@ -29,7 +29,7 @@ function validateRequests(requests) {
 
         if (!validDeleteRequest && !validOtherRequest) {
             throw new Error(
-                `Request at index ${index} must have numeric action/operation values, or use [4, [IDs]] for DeleteAction`
+                `Request at index ${index} must have numeric action/operation values, or use [4, [IDs]] / [5, [IDs]] for DeleteAction`
             );
         }
     });
