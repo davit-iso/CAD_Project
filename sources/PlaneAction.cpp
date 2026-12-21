@@ -56,7 +56,8 @@ void PlaneAction::checkingPlaneAction(const json& data) {
         bool flag = (dirs_cross == cross_product || dirs_cr_op == cross_product);
         double size = data[6];
         bool flag_center_cross = (center.scalar_product(cross_product) < 1e-10);
-        if((!flag_center || dir1.scalar_product(dir2) > 1e-10) || !dir1.only_1() || !dir2.only_1() || !cross_product.only_1() || !flag || !flag_center_cross || size > 2000 || size < 100){
+        bool center_limit = (std::abs(center.get_x()) < 1000 && std::abs(center.get_y()) < 1000 && std::abs(center.get_z()) < 1000);
+        if((!flag_center || dir1.scalar_product(dir2) > 1e-10) || !dir1.only_1() || !dir2.only_1() || !cross_product.only_1() || !flag || !flag_center_cross || !center_limit || size > 2000 || size < 100){
             throw std::invalid_argument("Please, read readme again, incorrect input for Plane!");
         } 
     }

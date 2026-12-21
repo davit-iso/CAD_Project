@@ -8,7 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/davit/Desktop/projects/C++/CAD_Project/sources/main.cpp" "CMakeFiles/server.dir/sources/main.cpp.o" "gcc" "CMakeFiles/server.dir/sources/main.cpp.o.d"
+  "/home/davis/CAD_Project/sources/main.cpp" "CMakeFiles/server.dir/sources/main.cpp.o" "gcc" "CMakeFiles/server.dir/sources/main.cpp.o.d"
+  "" "server" "gcc" "CMakeFiles/server.dir/link.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

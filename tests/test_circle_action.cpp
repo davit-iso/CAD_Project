@@ -12,8 +12,7 @@ TEST(CircleAction, CreatesAndUpdatesCircleOnActivePlane) {
     EXPECT_EQ(create_response["center"]["x"], 1);
     EXPECT_EQ(create_response["center"]["y"], 2);
     EXPECT_EQ(create_response["radius"], 4.5);
-    const Vector3D created_circle_normal =
-        plane.get_circle_by_id(create_response["ID"].get<long long>())->get_normal();
+    const Vector3D created_circle_normal = plane.get_circle_by_id(create_response["ID"].get<long long>())->get_normal();
     EXPECT_DOUBLE_EQ(created_circle_normal.get_x(), plane.get_cross_pr().get_x());
     EXPECT_DOUBLE_EQ(created_circle_normal.get_y(), plane.get_cross_pr().get_y());
     EXPECT_DOUBLE_EQ(created_circle_normal.get_z(), plane.get_cross_pr().get_z());

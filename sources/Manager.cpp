@@ -59,7 +59,7 @@ void Manager::set_active_plane(long long id){
             active_plane = tmp;
             return;
         }
-        throw std::logic_error("Wrong ID!");
+        throw std::logic_error("Wrong ID while selecting Plane!");
     }
     throw std::invalid_argument("Save ara active planed");
 }

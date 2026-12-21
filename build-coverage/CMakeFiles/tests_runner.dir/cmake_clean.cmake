@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/tests_runner.dir/link.d"
   "CMakeFiles/tests_runner.dir/tests/test_circle.cpp.o"
   "CMakeFiles/tests_runner.dir/tests/test_circle.cpp.o.d"
   "CMakeFiles/tests_runner.dir/tests/test_circle_action.cpp.o"

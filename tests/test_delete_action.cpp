@@ -4,8 +4,7 @@
 #include "Plane.hpp"
 
 TEST(DeleteAction, RemovesPointLineAndCircleFromActivePlane) {
-    Plane plane(Point(0, 0, 0), 100,
-                Vector3D(1, 0, 0), Vector3D(0, 1, 0), Vector3D(0, 0, 1));
+    Plane plane(Point(0, 0, 0), 100, Vector3D(1, 0, 0), Vector3D(0, 1, 0), Vector3D(0, 0, 1));
     Point* point = plane.add_point(1, 2, 0);
     Line* line = plane.add_line(Point(0, 0, 0), Point(0, 1, 0));
     Circle* circle = plane.add_circle(0, 0, 0, 2);

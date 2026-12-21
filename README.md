@@ -66,8 +66,29 @@ The CTest suite also includes a WebSocket integration test. Scenarios are
 listed in `client/integration_scenarios.json`; each scenario starts a fresh
 server process, so planes and objects from other scenarios cannot affect it.
 Steps within one scenario share state and can refer to an ID captured earlier
-with `{"$ref":"name.ID"}`. Install the WebSocket client dependency with
-`npm install` from `client/`; CMake registers the test when Node.js is available.
+with `{"$ref":"name.ID"}`.
+
+Install the WebSocket client dependency and build the server:
+
+```sh
+npm install --prefix client
+cmake -S . -B build
+cmake --build build --target server
+```
+
+Run the JavaScript integration tests directly:
+
+```sh
+node client/integration_test.js build/server client/integration_scenarios.json
+```
+
+Or run only the registered WebSocket integration test through CTest:
+
+```sh
+ctest --test-dir build --output-on-failure --verbose -R websocket_integration
+```
+
+CMake registers the test when Node.js is available.
 The final scenario runs every request in `client/requests.json` in order against
 one fresh server and checks that every request receives a valid response.
 
@@ -147,6 +168,15 @@ The coverage target runs the test suite and creates:
 
 The HTML report can be opened directly in a browser.
 
+
+
+
+
+
+
+
+
+
 **********************************************************
 #################------README BY ME------#################
 **********************************************************
@@ -179,11 +209,54 @@ size - double size(Plane is square, and size is the edge's size)
 2. Direction 1, Direction 2 and Cross Product must contain only 1 component |1|, and other must be 0
 3. Cross product must be perpendicular to Direction 1 and Direction 2, and nonzero component must correspond with center zero component(for scalar product)
 4. Plane size must be in [100, 2000] range
+5. center coordinates must be in range (-1000, 1000)
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Rule 2 - If you have an active Plane, you can't create another one or do anything with another Planes. For that, you must save the active Plane.
 ------------------------------------------------------------------------------------------------------------------------------------------------
 If you don't have a Plane, your first created Plane will be active automatically. And every time, when there is no any active Plane and we are creating, that will be active automatically.
 ------------------------------------------------------------------------------------------------------------------------------------------------
+
+Response examples of creation plane
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 6000000001,
+        "center": {
+            "x": 5,
+            "y": -2,
+            "z": 0
+        },
+        "cross_product": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+        },
+        "dir1": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+        },
+        "dir2": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+        },
+        "result": "Plane created successfully",
+        "size": 101
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "Please, read readme again, incorrect input for Plane!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "There is an active Plane!!!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
 
 2. ------------Save Active Plane-------------
 [0, 1]
@@ -191,10 +264,68 @@ If you don't have a Plane, your first created Plane will be active automatically
 
 For saving active plane there must be active Plane.
 
+Response example of saving plane
+--------------------------------------------------------------------------------------------
+{
+    "result": [
+        "The Plane saved successfully"
+    ],
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "Wrong input for Saving Plane, read readme again, please!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+
 3. ------------Select Plane------------------
 [0, 2, id]
 2 - select [1]
 id - plane for selection [2]
+
+Response examples of selected plane
+--------------------------------------------------------------------------------------------
+{
+    "error": "Wrong ID while selecting Plane!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "Wrong input for Selecting Plane, read readme again, please!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 6000000002,
+        "center": {
+            "x": 0,
+            "y": 5,
+            "z": -7
+        },
+        "cross_product": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+        },
+        "dir1": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+        },
+        "dir2": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+        },
+        "result": "Plane selected successfully",
+        "size": 209
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+
 
 For selection there must be no active Plane.
 
@@ -215,10 +346,50 @@ We are remember Rule 1, Rule 3
 0 - create Point [1]
 [x, y, z] - coordinates [2]
 
+Point creation examples
+--------------------------------------------------------------------------------------------
+{
+    "error": "There is no active Plane for this Point action!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 2,
+        "result": "Point created successfully",
+        "x": 4,
+        "y": 5,
+        "z": 0
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+
 2. -----Update-----
 [1, 1, id, [x, y, z]]
 similar with creation
 id - which point must be changed
+
+Point update examples
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 2,
+        "result": "Point updated successfully",
+        "x": 3,
+        "y": 4,
+        "z": 0
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "There is no Point with ID - 2 on the ACTIVE PLANE!",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+
+
 
 ----------------------------------------------------
 ----------------LINE ACTION-------------------------
@@ -234,10 +405,72 @@ We are remember Rule 1, Rule 3
 [x, y, z] - start point [2]
 [x, y, z] - end point [3]
 
+Line created examples
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 2000000001,
+        "length": 14.142135623730951,
+        "p1": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+        },
+        "p2": {
+            "x": 0,
+            "y": 10,
+            "z": 10
+        },
+        "result": "Line created successfully",
+        "unit": {
+            "x": 0,
+            "y": 0.7071067812,
+            "z": 0.7071067812
+        }
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+{
+    "error": "Line endpoints must be on the active Plane",
+    "success": false
+}
+--------------------------------------------------------------------------------------------
+Line's start point and end point must be on Plane.
+
 2. -----Update-----
 [2, 1, id, [x, y, z], [x, y, z]]
 1 - update action [1]
 id - what line to update [2]
+
+Line updated examples
+--------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 2000000001,
+        "length": 26.870057685088806,
+        "p1": {
+            "x": 0,
+            "y": 1,
+            "z": 1
+        },
+        "p2": {
+            "x": 0,
+            "y": 20,
+            "z": 20
+        },
+        "result": "Line updated successfully",
+        "unit": {
+            "x": 0,
+            "y": 0.7071067812,
+            "z": 0.7071067812
+        }
+    },
+    "success": true
+}
+--------------------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------------------
 
 
 -----------------------------------------------------
@@ -255,11 +488,66 @@ We are remember Rule 1, Rule 3
 radius - radius size (double) [3]
 normal - required normal perpendicular to the circle and parallel to the active Plane normal [4]
 
+Circle creation examples
+---------------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 4000000001,
+        "center": {
+            "x": 0,
+            "y": 5,
+            "z": -7
+        },
+        "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+        },
+        "radius": 4.5,
+        "result": "Circle created successfully"
+    },
+    "success": true
+}
+---------------------------------------------------------------------------------------------------
+{
+    "error": "Invalid Circle action request",
+    "success": false
+}
+---------------------------------------------------------------------------------------------------
+Circle center must be on Plane and all Circle too.
+
 2. -----Update-----
 [3, 1, id, [x, y, z], radius, normal]
 1 - update circle [1]
 id - what circle to update
 normal - required normal perpendicular to the circle and parallel to the active Plane normal
+
+Circle update examples
+---------------------------------------------------------------------------------------------------
+{
+    "result": {
+        "ID": 4000000001,
+        "center": {
+            "x": 0,
+            "y": 10,
+            "z": -10
+        },
+        "normal": {
+            "x": -1,
+            "y": 0,
+            "z": 0
+        },
+        "radius": 2.5,
+        "result": "Circle updated successfully"
+    },
+    "success": true
+}
+---------------------------------------------------------------------------------------------------
+{
+    "error": "Circle update request must contain ID, center, radius, and normal",
+    "success": false
+}
+---------------------------------------------------------------------------------------------------
 
 
 ----------------------------------------------------
@@ -275,6 +563,29 @@ Delete Action removes one or more Point, Line, or Circle objects from the active
 
 The response contains `deleted` and `skipped` ID arrays. IDs must be integers,
 and the ID array must not be empty.
+
+Delete elements examples
+---------------------------------------------------------------------------
+{
+    "result": {
+        "deleted": [],
+        "result": "Delete action completed",
+        "skipped": [
+            18,
+            2000000002,
+            4000000002,
+            9999999999
+        ]
+    },
+    "success": true
+}
+---------------------------------------------------------------------------
+{
+    "error": "Delete request must have the format [4, [id, ...]]",
+    "success": false
+}
+---------------------------------------------------------------------------
+
 
 ---------------------------------------------------------------------------
 HINTS
