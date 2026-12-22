@@ -1,8 +1,0 @@
-/home/davis/CAD_Project/build-coverage/CMakeFiles/project_lib.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/server.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/tests_runner.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/run_tests.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/coverage.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/test.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/edit_cache.dir
-/home/davis/CAD_Project/build-coverage/CMakeFiles/rebuild_cache.dir
