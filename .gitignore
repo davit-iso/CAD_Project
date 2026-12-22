@@ -5,3 +5,10 @@
 /Makefile
 /tests_runner
 /client/node_modules/
+
+# Generated build directories
+build/
+build-asan/
+build-coverage/
+coverage/
+asan/
