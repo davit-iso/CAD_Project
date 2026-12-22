@@ -4,19 +4,18 @@
 
 long long Plane::id = 6000000001;
 
-Plane::Plane() : m_center(Point(0, 0, 0)), m_size(101), dir1(Vector3D(1, 0, 0)), dir2(Vector3D(0, 1, 0)), cross_product(Vector3D(0, 0, 1)) {
-    m_plane_type = Front;
+Plane::Plane() : m_plane_type{Front}, m_center(Point(0, 0, 0)),  dir1(Vector3D(1, 0, 0)), dir2(Vector3D(0, 1, 0)), cross_product(Vector3D(0, 0, 1)), m_size(101) {
     m_id =id++;
 }
 
-Plane::Plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p) : m_plane_type(Front), m_center(center), m_size(size), dir1(direct1), dir2(direct2), cross_product(cross_p) {
+Plane::Plane(const Point& center, double size, const Vector3D& direct1, const Vector3D& direct2, const Vector3D& cross_p) : m_center(center), m_size(size), dir1(direct1), dir2(direct2), cross_product(cross_p) {
     m_id = id++;
-    if(cross_p == Vector3D(1, 0, 0)) m_plane_type == Right; // TODO chenge == 
-    else if(cross_p == Vector3D(-1, 0, 0)) m_plane_type == Left;
-    else if(cross_p == Vector3D(0, 1, 0)) m_plane_type == Top;
-    else if(cross_p == Vector3D(0, -1, 0)) m_plane_type == Bottom;
-    else if(cross_p == Vector3D(0, 0, 1)) m_plane_type == Front;
-    else if(cross_p == Vector3D(0, 0, -1)) m_plane_type == Back;
+    if(cross_p == Vector3D(1, 0, 0)) m_plane_type = Right;
+    else if(cross_p == Vector3D(-1, 0, 0)) m_plane_type = Left;
+    else if(cross_p == Vector3D(0, 1, 0)) m_plane_type = Top;
+    else if(cross_p == Vector3D(0, -1, 0)) m_plane_type = Bottom;
+    else if(cross_p == Vector3D(0, 0, 1)) m_plane_type = Front;
+    else if(cross_p == Vector3D(0, 0, -1)) m_plane_type = Back;
     else{
         throw std::logic_error("Wrong cross product");
     }

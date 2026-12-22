@@ -8,7 +8,7 @@ Vector3D Vector3D::get_unit(){
     if(this->get_lenght() == 0){
         throw std::invalid_argument("Missing or invalid data");
     }
-    return Vector3D(round_10(m_x/this->get_lenght()), round_10(m_y/this->get_lenght()), round_10(m_z/this->get_lenght()));
+    return Vector3D((m_x/this->get_lenght()), (m_y/this->get_lenght()), (m_z/this->get_lenght()));
 }
 
 void Vector3D::update(double x, double y, double z){
@@ -18,11 +18,8 @@ void Vector3D::update(double x, double y, double z){
     
 }
 
-bool Vector3D::operator==(const Vector3D& vect){
-    m_x = round_10(m_x);
-    m_y = round_10(m_y);
-    m_z = round_10(m_z);
-    if(m_x == round_10(vect.get_x()) && m_y == round_10(vect.get_y()) && m_z == round_10(vect.get_z())){
+bool Vector3D::operator==(const Vector3D& vect) const{
+    if(std::abs(m_x - vect.get_x()) < 1e-10 && std::abs(m_y - vect.get_y()) < 1e-10 && std::abs(m_z - vect.get_z()) < 1e-10){
         return true;
     }
     return false;
@@ -52,12 +49,8 @@ double Vector3D::get_lenght() const{
     return sqrt(m_x*m_x + m_y*m_y + m_z*m_z);
 }
 
-double Vector3D::round_10(double value){
-    return std::round(value * 1e10) / 1e10;
-}
-
-double Vector3D::scalar_product(const Vector3D& other) const {
-    return round_10(m_x * other.get_x() + m_y * other.get_y() + m_z * other.get_z());
+double Vector3D::scalar_product(const Vector3D& other) const{
+    return m_x * other.get_x() + m_y * other.get_y() + m_z * other.get_z();
 }
 
 bool Vector3D::only_1() const {
@@ -78,9 +71,9 @@ bool Vector3D::only_1() const {
 }
 
 Vector3D Vector3D::cross_prod(const Vector3D& other) const{
-    double x = round_10(get_y()*other.get_z() - other.get_y()*get_z());
-    double y = round_10(-1 * (get_x()*other.get_z() - get_z()*other.get_x()));
-    double z = round_10(get_x()*other.get_y() - get_y()*other.get_x());
+    double x = get_y()*other.get_z() - other.get_y()*get_z();
+    double y = -1 * (get_x()*other.get_z() - get_z()*other.get_x());
+    double z = get_x()*other.get_y() - get_y()*other.get_x();
     return Vector3D(x, y, z);
 }
 

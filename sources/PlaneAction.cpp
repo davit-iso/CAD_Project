@@ -67,6 +67,11 @@ json PlaneAction::getPlaneState() const {
     if (!manager->get_active_plane()) {
         throw std::invalid_argument("Plane is not available");
     }
+    // std::string plane_name;
+    // if(plane->get_cross_pr() == Vector3D(1, 0, 0))
+    // {
+    //     plane_name = "Right";
+    // }
 
     return {
         {"center", manager->get_active_plane()->get_center()},

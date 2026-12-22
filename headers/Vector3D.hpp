@@ -13,7 +13,7 @@ public:
     double get_z() const;
     double get_lenght() const;
     int get_vector_count() const;
-    bool operator==(const Vector3D& vect);
+    bool operator==(const Vector3D& vect) const;
     Vector3D operator-();
     bool is_unit();
     void update(double x, double y, double z);
@@ -21,7 +21,6 @@ public:
     bool only_1() const;
     Vector3D cross_prod(const Vector3D& other) const;
     bool check_center();
-    static double round_10(double value);
     ~Vector3D() = default;
 private:
     double m_x;

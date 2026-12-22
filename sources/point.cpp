@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Point.hpp"
 
-long long Point::id = 0;
+long long Point::id = 1;
 
 Point::Point(double x, double y, double z) : m_vector(x, y, z){
     m_id = id++;

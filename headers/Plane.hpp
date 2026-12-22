@@ -20,7 +20,7 @@ enum PlaneType{
 class Plane{
 public:
     Plane();
-    Plane(const Point& center, double size, Vector3D direct1, Vector3D direct2, Vector3D cross_p);
+    Plane(const Point& center, double size, const Vector3D& direct1, const Vector3D& direct2, const Vector3D& cross_p);
     double get_size() const;
     Point get_center() const;
     Vector3D get_cross_pr() const;

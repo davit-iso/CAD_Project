@@ -45,7 +45,7 @@ json ActionDispatcher::dispatch(const json& request) {
                 throw std::invalid_argument("Wrong input for Saving Plane, read readme again, please!");
             }
             else if(request[1].get<int>() == 2 &&
-                    (request.size() != 3 || manager.get_active_plane())) {
+                (request.size() != 3 || manager.get_active_plane())) {
                 throw std::invalid_argument("Wrong input for Selecting Plane, read readme again, please!");
             } 
             response["result"] = PlaneAction(&(this->manager)).execute(request);
@@ -124,6 +124,7 @@ json ActionDispatcher::dispatch(const json& request) {
     catch (const std::exception& e) {
         response["success"] = false;
         response["error"] = e.what();
+
     }
     catch (...) {
         response["success"] = false;
