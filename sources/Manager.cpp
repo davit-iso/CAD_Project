@@ -29,15 +29,6 @@ bool Manager::remove_plane(long long id) {
             if(it->get() ==  active_plane){
                 active_plane = nullptr;
             }
-            // if(planes.size() > 1){
-            //     if(it == planes.end() - 1){
-            //         active_plane = (--it)->get();
-            //     } else {
-            //         active_plane = (planes.end() - 1)->get();
-            //     }
-            // } else {
-            //     active_plane = nullptr;
-            // }
             planes.erase(it);
             return true;
         }
@@ -63,4 +54,8 @@ void Manager::set_active_plane(long long id){
         throw std::logic_error("Wrong ID while selecting Plane!");
     }
     throw std::invalid_argument("Save ara active planed");
+}
+
+int Manager::get_planes_count() const {
+    return planes.size();
 }

@@ -17,5 +17,6 @@ public:
     Plane* get_active_plane();
     void save_active_plane();
     void set_active_plane(long long id);
+    int get_planes_count() const;
     ~Manager() = default;
 };
