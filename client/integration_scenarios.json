@@ -105,6 +105,30 @@
         ]
     },
     {
+        "name": "reject circle outside plane and accept matching cross products",
+        "steps": [
+            {
+                "request": [0, 0, [0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 100],
+                "success": true,
+                "resultContains": {
+                    "cross_product": {"x": 0, "y": 0, "z": 1}
+                }
+            },
+            {
+                "request": [3, 0, [45, 0, 0], 10, [0, 0, 1]],
+                "success": false,
+                "errorContains": "Circle center must be on the active Plane"
+            },
+            {
+                "request": [3, 0, [20, 0, 0], 10, [0, 0, 1]],
+                "success": true,
+                "resultContains": {
+                    "normal": {"x": 0, "y": 0, "z": 1}
+                }
+            }
+        ]
+    },
+    {
         "name": "reject point outside active plane",
         "steps": [
             {
@@ -181,7 +205,7 @@
             {"request": [1, 1, 2, [2, 1, 0]], "success": false, "errorContains": "There is no Point with ID - 2"},
             {"request": [2, 0, [0, 0, 0], [0, 10, 10]], "success": true, "capture": "firstLine", "resultContains": {"result": "Line created successfully", "length": 14.142135623730951}},
             {"request": [2, 1, {"$ref": "firstLine.ID"}, [0, 1, 1], [0, 20, 20]], "success": true, "resultContains": {"result": "Line updated successfully", "ID": {"$ref": "firstLine.ID"}, "length": 26.870057685088806}},
-            {"request": [3, 0, [0, 5, 0], 4.5], "success": false, "errorContains": "Invalid Circle action request"},
+            {"request": [3, 0, [0, 5, 0], 4.5], "success": false, "errorContains": "Incorrect input for Circle Action!"},
             {"request": [3, 1, 4000000001, [0, 6, 2], 2.5], "success": false, "errorContains": "Circle update request"},
             {"request": [0, 1], "success": true, "resultEquals": ["The Plane saved successfully"]},
             {"request": [0, 0, [0, 0, -1], [1, 0, 0], [0, 1, 0], [0, 0, 1], 100], "success": true, "resultContains": {"result": "Plane created successfully", "ID": 6000000003}},
@@ -189,7 +213,7 @@
             {"request": [0, 2, 6000000002], "success": true, "resultContains": {"result": "Plane selected successfully", "ID": 6000000002}},
             {"request": [1, 0, [0, 200, 0]], "success": false, "errorContains": "Point isn't on Plane"},
             {"request": [2, 0, [0, 200, 0], [0, 201, 0]], "success": false, "errorContains": "Line endpoints must be on the active Plane"},
-            {"request": [3, 0, [0, 200, 0], 4], "success": false, "errorContains": "Invalid Circle action request"},
+            {"request": [3, 0, [0, 200, 0], 4], "success": false, "errorContains": "Incorrect input for Circle Action!"},
             {"request": [4, [18, 2000000002, 4000000002, 9999999999]], "success": true, "resultContains": {"result": "Delete action completed", "deleted": [], "skipped": [18, 2000000002, 4000000002, 9999999999]}},
             {"request": [3, 0, [0, 5, -7], 4.5, [-1, 0, 0]], "success": true, "capture": "firstCircle", "resultContains": {"result": "Circle created successfully", "radius": 4.5, "normal": {"x": -1, "y": 0, "z": 0}}},
             {"request": [3, 1, {"$ref": "firstCircle.ID"}, [0, 10, -10], 2.5, [-1, 0, 0]], "success": true, "resultContains": {"result": "Circle updated successfully", "ID": {"$ref": "firstCircle.ID"}, "radius": 2.5, "normal": {"x": -1, "y": 0, "z": 0}}}
@@ -302,7 +326,7 @@
             {"request": [1, 1, 3, [2, 1, 0]], "success": false, "errorContains": "There is no Point with ID - 3"},
             {"request": [2, 0, [0, 0, 0], [0, 10, 10]], "success": true, "capture": "firstLine", "resultContains": {"result": "Line created successfully", "length": 14.142135623730951}},
             {"request": [2, 1, 9999999999, [0, 1, 1], [0, 20, 20]], "success": false, "errorContains": "There is no Line"},
-            {"request": [3, 0, [0, 5, 0], 4.5], "success": false, "errorContains": "Invalid Circle action request"},
+            {"request": [3, 0, [0, 5, 0], 4.5], "success": false, "errorContains": "Incorrect input for Circle Action!"},
             {"request": [3, 1, 4000000001, [0, 6, 2], 2.5], "success": false, "errorContains": "Circle update request"},
             {"request": [0, 1, 995], "success": false, "errorContains": "Saving Plane"},
             {"request": [0, 1], "success": true, "resultEquals": ["The Plane saved successfully"]},
@@ -312,7 +336,7 @@
             {"request": [0, 2, 6000000002], "success": true, "resultContains": {"result": "Plane selected successfully", "ID": 6000000002}},
             {"request": [1, 0, [0, 200, 0]], "success": false, "errorContains": "Point isn't on Plane"},
             {"request": [2, 0, [0, 200, 0], [0, 201, 0]], "success": false, "errorContains": "Line endpoints must be on the active Plane"},
-            {"request": [3, 0, [0, 200, 0], 4], "success": false, "errorContains": "Invalid Circle action request"},
+            {"request": [3, 0, [0, 200, 0], 4], "success": false, "errorContains": "Incorrect input for Circle Action!"},
             {"request": [4, []], "success": false, "errorContains": "Delete request must have the format"},
             {"request": [3, 0, [0, 5, -7], 4.5, [-1, 0, 0]], "success": true, "capture": "firstCircle", "resultContains": {"result": "Circle created successfully", "radius": 4.5, "normal": {"x": -1, "y": 0, "z": 0}}},
             {"request": [3, 1, {"$ref": "firstCircle.ID"}, [0, 10, -10], 2.5, [-1, 0, 0]], "success": true, "resultContains": {"result": "Circle updated successfully", "ID": {"$ref": "firstCircle.ID"}, "radius": 2.5, "normal": {"x": -1, "y": 0, "z": 0}}}

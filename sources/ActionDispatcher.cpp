@@ -44,7 +44,8 @@ json ActionDispatcher::dispatch(const json& request) {
             else if (request[1].get<int>() == 1 && (!manager.get_active_plane() || request.size() != 2)) { 
                 throw std::invalid_argument("Wrong input for Saving Plane, read readme again, please!");
             }
-            else if(request[1].get<int>() == 2 && (request.size() != 3 || manager.get_active_plane()) || !manager.get_planes_count() || request.size() != 3) { 
+            else if(request[1].get<int>() == 2 &&
+                    (request.size() != 3 || manager.get_active_plane())) {
                 throw std::invalid_argument("Wrong input for Selecting Plane, read readme again, please!");
             } 
             response["result"] = PlaneAction(&(this->manager)).execute(request);
@@ -90,13 +91,12 @@ json ActionDispatcher::dispatch(const json& request) {
             if (!manager.get_active_plane()) {
                 throw std::logic_error("There is no active Plane for this Circle action!");
             }
-            if(request.size() < 5 || !request[1].is_number() ||!request[2].is_number()) {
+            if(request.size() < 5 || !request[1].is_number_integer() ||
+               (request[1].get<int>() == 0 && !request[2].is_array()) ||
+               (request[1].get<int>() == 1 && !request[2].is_number_integer())) {
                 throw std::invalid_argument("Incorrect input for Circle Action!");
             }
-            if(request[1].get<int>() == 0 && request.size() != 5){
-                throw std::invalid_argument("Circle creation request must contain 5 elements!");
-            }
-            Line* tmp = nullptr;
+            Circle* tmp = nullptr;
             if(request[1] == 1 && request.size() == 6) {
                 long long p_id = request[2].get<long long>();
                 tmp = manager.get_active_plane()->get_circle_by_id(p_id);
@@ -111,7 +111,7 @@ json ActionDispatcher::dispatch(const json& request) {
         }
         else if (request[0].get<int>() == 4 || request[0].get<int>() == 5 && request.size() == 2) {
             if (!manager.get_active_plane() && request[0].get<int>() == 4) {
-                throw std::logic_error("There is no active Plane for this Delete action!");
+                throw std::logic_error("There is no active Plane for Delete action!");
             }
             response["result"] = DeleteAction(manager.get_active_plane(), &manager).execute(request);
         } 

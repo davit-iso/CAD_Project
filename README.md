@@ -233,6 +233,7 @@ Rule 1 - At first you must create a Plane and after that you will be able to cre
 
 1. -----Creation-----
 For Plane Creation - PlaneAction
+ID can be from 6000000001 to 8000000000
 
 [0, 0, [center_x, center_y, center_z], [dir1_x, dir1_y, dir1_z], [dir2_x, dir2_y, dir2_z], [cross_prod_x, cross_prod_y, cross_prod_z], size]
 
@@ -378,6 +379,7 @@ Rule 3 - When you create any object or update it, it first will be passed checki
 
 1. -----Creation-----
 We are remember Rule 1, Rule 3
+ID can be from 1 to 2000000000 
 
 [1, 0, [x, y, z]]
 
@@ -435,6 +437,7 @@ Point update examples
 ----------------------------------------------------
 
 We are remember Rule 1, Rule 3
+ID can be from 2000000001 to 4000000000
 
 1. -----Creation-----
 [2, 0, [x, y, z], [x, y, z]]
@@ -517,6 +520,7 @@ Line updated examples
 -----------------------------------------------------
 
 We are remember Rule 1, Rule 3
+ID can be from 4000000001 to 6000000000
 
 1. -----Creation-----
 [3, 0, [x, y, z], radius, normal]
