@@ -59,3 +59,13 @@ TEST(PlaneAction, ReturnsNoErrorForValidRequest) {
     ASSERT_TRUE(response["success"].get<bool>());
     EXPECT_FALSE(response.contains("error"));
 }
+
+TEST(ActionDispatcher, ReportsUnknownActionCode) {
+    Manager& manager = Manager::getInstance();
+    ActionDispatcher dispatcher(manager);
+
+    const json response = dispatcher.dispatch({11, 23});
+
+    ASSERT_FALSE(response["success"].get<bool>());
+    EXPECT_EQ(response["error"], "Unknown action: 11");
+}

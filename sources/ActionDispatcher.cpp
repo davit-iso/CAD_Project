@@ -116,7 +116,9 @@ json ActionDispatcher::dispatch(const json& request) {
             response["result"] = DeleteAction(manager.get_active_plane(), &manager).execute(request);
         } 
         else {
-            throw std::invalid_argument("Unknown action: " + request[0].get<int>());
+            throw std::invalid_argument(
+                "Unknown action: " + std::to_string(request[0].get<int>())
+            );
         }
 
         response["success"] = true;

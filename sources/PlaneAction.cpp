@@ -73,6 +73,15 @@ json PlaneAction::getPlaneState() const {
     //     plane_name = "Right";
     // }
 
+    // std::string pl_type;
+    // switch (plane->get_plane_type()) {
+    //     case 1 : pl_type = "Front";
+    //     case 2 : pl_type = "Back";
+    //     case 3 : pl_type = "Top";
+    //     case 4 : pl_type = "Bottom";
+    //     case 5 : pl_type = "Left";
+    //     case 6 : pl_type = "Right";
+    // }
     return {
         {"center", manager->get_active_plane()->get_center()},
         {"size", manager->get_active_plane()->get_size()},
@@ -80,6 +89,7 @@ json PlaneAction::getPlaneState() const {
         {"dir2", manager->get_active_plane()->get_dir2()},
         {"cross_product", manager->get_active_plane()->get_cross_pr()},
         {"ID" , manager->get_active_plane()->get_id()}
+        //{"Plane type", manager->get_active_plane() -> get_plane_type() }
     };
 }
 
