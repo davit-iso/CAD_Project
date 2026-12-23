@@ -30,7 +30,7 @@ public:
     PlaneType get_plane_type() const;
     void update();
     Point* add_point(double x, double y, double z);
-    Line* add_line(const Point& start_point, const Point& end_point);
+    Line* add_line(const Vector3D& start_point, const Vector3D& end_point);
     Circle* add_circle(double x, double y, double z, double radius);
     Circle* add_circle(double x, double y, double z, double radius, Vector3D normal);
     Point* get_point_by_id(long long id);

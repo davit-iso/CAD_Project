@@ -8,7 +8,7 @@ Plane::Plane() : m_plane_type{Front}, m_center(Point(0, 0, 0)),  dir1(Vector3D(1
     m_id =id++;
 }
 
-Plane::Plane(const Point& center, double size, const Vector3D& direct1, const Vector3D& direct2, const Vector3D& cross_p) : m_center(center), m_size(size), dir1(direct1), dir2(direct2), cross_product(cross_p) {
+Plane::Plane(const Point& center, double size, const Vector3D& direct1, const Vector3D& direct2, const Vector3D& cross_p) : m_center(center), dir1(direct1), dir2(direct2), cross_product(cross_p), m_size(size) {
     m_id = id++;
     if(cross_p == Vector3D(1, 0, 0)) m_plane_type = Right;
     else if(cross_p == Vector3D(-1, 0, 0)) m_plane_type = Left;
@@ -59,7 +59,7 @@ Point* Plane::add_point(double x, double y, double z) {
     return point_objects.back().get();
 }
 
-Line* Plane::add_line(const Point& start_point, const Point& end_point) {
+Line* Plane::add_line(const Vector3D& start_point, const Vector3D& end_point) {
     line_objects.push_back(std::make_unique<Line>(start_point, end_point));
     return line_objects.back().get();
 }

@@ -1,20 +1,20 @@
 #include "ActionDispatcher.hpp"
 
-namespace {
-Vector3D parseVector(const json& data) {
-    if (!data.is_array() || data.size() != 3 ||
-        !data[0].is_number() || !data[1].is_number() ||
-        !data[2].is_number()) {
-        throw std::invalid_argument("Vectors must be arrays of three numbers");
-    }
+// namespace {
+// Vector3D parseVector(const json& data) {
+//     if (!data.is_array() || data.size() != 3 ||
+//         !data[0].is_number() || !data[1].is_number() ||
+//         !data[2].is_number()) {
+//         throw std::invalid_argument("Vectors must be arrays of three numbers");
+//     }
 
-    return Vector3D(
-        data[0].get<double>(),
-        data[1].get<double>(),
-        data[2].get<double>()
-    );
-}
-}
+//     return Vector3D(
+//         data[0].get<double>(),
+//         data[1].get<double>(),
+//         data[2].get<double>()
+//     );
+// }
+// }
 
 ActionDispatcher::ActionDispatcher(Manager& manager) : manager(manager){}
 
@@ -37,7 +37,7 @@ json ActionDispatcher::dispatch(const json& request) {
                 if(request.size() != 7) {
                    throw std::invalid_argument("Plane's Create action must contain 7 elements!");
                 } 
-                if (!request[2].is_array() || !request[3].is_array() || !request[4].is_array() || !request[5].is_array() || !request[6].is_number() && request[6] > 0) {
+                if (!request[2].is_array() || !request[3].is_array() || !request[4].is_array() || !request[5].is_array() || (!request[6].is_number() && request[6] > 0)) {
                     throw std::invalid_argument("Incorrect input for Plane creation!");
                 }
             }
@@ -109,7 +109,7 @@ json ActionDispatcher::dispatch(const json& request) {
             }
             response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
         }
-        else if (request[0].get<int>() == 4 || request[0].get<int>() == 5 && request.size() == 2) {
+        else if ((request[0].get<int>() == 4 || request[0].get<int>() == 5) && request.size() == 2) {
             if (!manager.get_active_plane() && request[0].get<int>() == 4) {
                 throw std::logic_error("There is no active Plane for Delete action!");
             }

@@ -9,6 +9,7 @@ class Plane;
 class Line {
 public:
     Line(const Point& p1, const Point& p2);
+    Line(const Vector3D& p1, const Vector3D& p2);
     double get_lenght();
     long long get_id() const;
     void update(double x1, double y1, double z1, double x2, double y2, double z2);

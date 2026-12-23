@@ -4,14 +4,14 @@
 #include <cmath>
 
 namespace {
-Point parseCenter(const json& data)
+Vector3D parseCenter(const json& data)
 {
     if (!data.is_array() || data.size() != 3 ||
         !data[0].is_number() || !data[1].is_number() || !data[2].is_number()) {
         throw std::invalid_argument("Circle center must be an array of three numbers");
     }
 
-    return Point(data[0].get<double>(), data[1].get<double>(), data[2].get<double>());
+    return Vector3D(data[0].get<double>(), data[1].get<double>(), data[2].get<double>());
 }
 
 Vector3D parseNormal(const json& data)
@@ -58,18 +58,17 @@ bool CircleAction::checkingCircleAction(const json& request) {
     const int op = request[1].get<int>();
     const int center_index = op == 0 ? 2 : 3;
     const int radius_index = op == 0 ? 3 : 4;
-    const int normal_index = radius_index + 1;
-    if (request.size() != normal_index + 1 || !request[radius_index].is_number()) {
+    const long unsigned normal_index = radius_index + 1;
+    if (((request.size() != normal_index + 1)) || (!request[radius_index].is_number())) {
         throw std::invalid_argument("Circle request must contain center, radius, and normal");
     }
 
-    const Point center = parseCenter(request[center_index]);
+    const Vector3D center = parseCenter(request[center_index]);
     const double radius = request[radius_index].get<double>();
     if (radius <= 1e-10) {
-        throw std::invalid_argument("Circle radius must be a positive number");
+        throw std::invalid_argument("Circle radius must be a positive number( > 1e-10 )");
     }
 
-    const Vector3D coordinates = center.get_vector();
     const Vector3D circle_normal = parseNormal(request[normal_index]);
     const double plane_size = plane->get_size();
     const Vector3D plane_normal = plane->get_cross_pr();
@@ -80,8 +79,8 @@ bool CircleAction::checkingCircleAction(const json& request) {
     }
 
 
-    if(std::abs(coordinates.get_x()) + radius < plane_size / 2 && std::abs(coordinates.get_y()) + radius < plane_size / 2 && std::abs(coordinates.get_z()) + radius < plane_size /2
-    && plane->is_point_on_plane(coordinates.get_x(), coordinates.get_y(), coordinates.get_z()))
+    if(std::abs(center.get_x()) + radius < plane_size / 2 && std::abs(center.get_y()) + radius < plane_size / 2 && std::abs(center.get_z()) + radius < plane_size /2
+    && plane->is_point_on_plane(center.get_x(), center.get_y(), center.get_z()))
     {
         return true;
     }
@@ -105,9 +104,12 @@ json CircleAction::execute(const json& data) {
             throw std::invalid_argument("Circle center must be on the active Plane");
         }
 
-        const Point center = parseCenter(data[2]);
+        const Vector3D center = parseCenter(data[2]);
         const Vector3D normal = parseNormal(data[4]);
-        circle = plane->add_circle(center.get_vector().get_x(), center.get_vector().get_y(), center.get_vector().get_z(), data[3].get<double>(), normal);
+        circle = plane->add_circle(center.get_x(), center.get_y(), center.get_z(), data[3].get<double>(), normal);
+        if(!circle) {
+            throw std::invalid_argument("Circle creation error!");
+        }
         json response = {{"result", "Circle created successfully"}};
         circle->set_parent(plane);
         response.update(getCircleState());
@@ -128,7 +130,7 @@ json CircleAction::execute(const json& data) {
             throw std::invalid_argument("Circle center must be on the active Plane");
         }
 
-        const Point center = parseCenter(data[3]);
+        const Vector3D center = parseCenter(data[3]);
         const Vector3D normal = parseNormal(data[5]);
         circle->update(center, data[4].get<double>(), normal);
         json response = {{"result", "Circle updated successfully"}};

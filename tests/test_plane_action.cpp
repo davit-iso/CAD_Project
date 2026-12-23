@@ -38,6 +38,7 @@ TEST(PlaneAction, CreatesPlaneFromRequestData) {
     EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_x(), 0);
     EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_y(), 0);
     EXPECT_DOUBLE_EQ(plane->get_cross_pr().get_z(), 1);
+    EXPECT_EQ(response["result"]["Plane type"], "Front");
 }
 
 TEST(PlaneAction, ReturnsNoErrorForValidRequest) {

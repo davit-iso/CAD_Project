@@ -31,13 +31,8 @@ bool PointAction::checkingPointAction(const json &request, Plane *plane)
     double tmp_x = request[coordinates_index][0].get<double>();
     double tmp_y = request[coordinates_index][1].get<double>();
     double tmp_z = request[coordinates_index][2].get<double>();
-    double tmp_plane_half_size = plane->get_size() / 2;
-    Vector3D plane_norm = plane->get_cross_pr();
 
-    if(plane->is_point_on_plane(tmp_x, tmp_y, tmp_z)){
-        return true;
-    }
-    return false;
+    return (plane->is_point_on_plane(tmp_x, tmp_y, tmp_z));
 }
 
 json PointAction::execute(const json &data)

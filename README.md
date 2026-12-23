@@ -192,24 +192,34 @@ Alternatively, set `WS_URL` to select the server while using the default
 
 ## Code coverage
 
-Install gcovr, then configure a separate coverage build and run the target:
+Install gcovr and configure a separate coverage build:
 
 ```sh
 pip install gcovr
 cmake -S . -B build-coverage -DENABLE_COVERAGE=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-coverage --target coverage
 ```
 
-The coverage target runs the test suite and creates:
+Then choose one coverage command:
 
-- `build-coverage/coverage/index.html` (HTML report)
-- `build-coverage/coverage/coverage.xml` (XML report)
+```sh
+# GTest coverage only
+cmake --build build-coverage --target coverage-gtest
+
+# Integration-scenario coverage only
+cmake --build build-coverage --target coverage-integration
+
+# GTest and integration-scenario coverage together
+cmake --build build-coverage --target coverage-all
+```
+
+Each command clears previous `.gcda` data, runs the selected tests, and creates
+an HTML report and XML report:
+
+- GTest only: `build-coverage/coverage/gtest/index.html`
+- Integration only: `build-coverage/coverage/integration/index.html`
+- Both: `build-coverage/coverage/all/index.html`
 
 The HTML report can be opened directly in a browser.
-
-
-
-
 
 
 

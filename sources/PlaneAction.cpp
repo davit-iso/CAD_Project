@@ -32,7 +32,7 @@ Vector3D parseVector(const json& data) {
 
 PlaneAction::PlaneAction(Manager* manager, Plane* plane) : plane(plane), manager(manager) {}
 
-PlaneAction::PlaneAction(Manager* manager) : plane(nullptr), manager(manager) {}
+PlaneAction::PlaneAction(Manager* manager) : plane(manager->get_active_plane()), manager(manager) {}
 
 PlaneAction::PlaneAction(Plane& plane) : plane(&plane), manager(nullptr) {}
 
@@ -64,32 +64,45 @@ void PlaneAction::checkingPlaneAction(const json& data) {
 }
 
 json PlaneAction::getPlaneState() const {
-    if (!manager->get_active_plane()) {
+    Plane* active_plane = plane
+        ? plane
+        : (manager ? manager->get_active_plane() : nullptr);
+
+    if (!active_plane) {
         throw std::invalid_argument("Plane is not available");
     }
-    // std::string plane_name;
-    // if(plane->get_cross_pr() == Vector3D(1, 0, 0))
-    // {
-    //     plane_name = "Right";
-    // }
 
-    // std::string pl_type;
-    // switch (plane->get_plane_type()) {
-    //     case 1 : pl_type = "Front";
-    //     case 2 : pl_type = "Back";
-    //     case 3 : pl_type = "Top";
-    //     case 4 : pl_type = "Bottom";
-    //     case 5 : pl_type = "Left";
-    //     case 6 : pl_type = "Right";
-    // }
+    std::string pl_type;
+    switch (active_plane->get_plane_type()) {
+        case Front:
+            pl_type = "Front";
+            break;
+        case Back:
+            pl_type = "Back";
+            break;
+        case Top:
+            pl_type = "Top";
+            break;
+        case Bottom:
+            pl_type = "Bottom";
+            break;
+        case Left:
+            pl_type = "Left";
+            break;
+        case Right:
+            pl_type = "Right";
+            break;
+        default:
+            throw std::logic_error("Invalid Plane type");
+    }
     return {
-        {"center", manager->get_active_plane()->get_center()},
-        {"size", manager->get_active_plane()->get_size()},
-        {"dir1", manager->get_active_plane()->get_dir1()},
-        {"dir2", manager->get_active_plane()->get_dir2()},
-        {"cross_product", manager->get_active_plane()->get_cross_pr()},
-        {"ID" , manager->get_active_plane()->get_id()}
-        //{"Plane type", manager->get_active_plane() -> get_plane_type() }
+        {"center", active_plane->get_center()},
+        {"size", active_plane->get_size()},
+        {"dir1", active_plane->get_dir1()},
+        {"dir2", active_plane->get_dir2()},
+        {"cross_product", active_plane->get_cross_pr()},
+        {"ID", active_plane->get_id()},
+        {"Plane type", pl_type}
     };
 }
 

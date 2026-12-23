@@ -7,7 +7,17 @@
 /Makefile
 /tests_runner
 /client/node_modules/
+<<<<<<< HEAD
+
+# Generated build directories
+build/
+build-asan/
+build-coverage/
+coverage/
+asan/
+=======
 *.gcda
 *.gcno
 *.gcov
 *.gcov.json.gz
+>>>>>>> 0383aa4 (Unknown action pointer arithmetic problem, out of range problem of action input(when connection closed), git ignore added)

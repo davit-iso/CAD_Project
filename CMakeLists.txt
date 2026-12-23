@@ -102,17 +102,47 @@ else()
 endif()
 
 if(ENABLE_COVERAGE)
-    add_custom_target(coverage
+    set(COVERAGE_COMMON_ARGUMENTS
+        -DGCOVR_EXECUTABLE=${GCOVR_EXECUTABLE}
+        -DPROJECT_SOURCE_DIR=${PROJECT_SOURCE_DIR}
+        -DOBJECT_DIRECTORY=CMakeFiles/project_lib.dir
+        -DBUILD_DIRECTORY=${CMAKE_BINARY_DIR}
+        -DCOVERAGE_DIR=${CMAKE_BINARY_DIR}/coverage
+        -P ${PROJECT_SOURCE_DIR}/cmake/generate_coverage.cmake
+    )
+
+    add_custom_target(coverage-gtest
         COMMAND ${CMAKE_COMMAND}
             -DTEST_RUNNER=$<TARGET_FILE:tests_runner>
-            -DGCOVR_EXECUTABLE=${GCOVR_EXECUTABLE}
-            -DPROJECT_SOURCE_DIR=${PROJECT_SOURCE_DIR}
-            -DCOVERAGE_DIR=${CMAKE_BINARY_DIR}/coverage
-            -DOBJECT_DIRECTORY=CMakeFiles/project_lib.dir
-            -DBUILD_DIRECTORY=${CMAKE_BINARY_DIR}
-            -P ${PROJECT_SOURCE_DIR}/cmake/generate_coverage.cmake
+            -DCOVERAGE_MODE=gtest
+            ${COVERAGE_COMMON_ARGUMENTS}
         DEPENDS tests_runner
-        COMMENT "Running tests and generating gcovr coverage reports"
+        COMMENT "Running GTests and generating gcovr coverage"
         USES_TERMINAL
     )
+
+    if(NODE_EXECUTABLE)
+        add_custom_target(coverage-integration
+            COMMAND ${CMAKE_COMMAND}
+                -DCTEST_EXECUTABLE=${CMAKE_CTEST_COMMAND}
+                -DCOVERAGE_MODE=integration
+                ${COVERAGE_COMMON_ARGUMENTS}
+            DEPENDS server
+            COMMENT "Running integration scenarios and generating gcovr coverage"
+            USES_TERMINAL
+        )
+
+        add_custom_target(coverage-all
+            COMMAND ${CMAKE_COMMAND}
+                -DTEST_RUNNER=$<TARGET_FILE:tests_runner>
+                -DCTEST_EXECUTABLE=${CMAKE_CTEST_COMMAND}
+                -DCOVERAGE_MODE=both
+                ${COVERAGE_COMMON_ARGUMENTS}
+            DEPENDS tests_runner server
+            COMMENT "Running GTests and integration scenarios, then generating gcovr coverage"
+            USES_TERMINAL
+        )
+    endif()
+
+    add_custom_target(coverage DEPENDS coverage-gtest)
 endif()

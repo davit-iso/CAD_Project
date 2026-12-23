@@ -4,14 +4,14 @@
 #include "PointJson.hpp"
 
 namespace {
-Point parsePoint(const json& data)
+Vector3D parseVector3D(const json& data)
 {
     if (!data.is_array() || data.size() != 3 ||
         !data[0].is_number() || !data[1].is_number() || !data[2].is_number()) {
         throw std::invalid_argument("Line endpoints must be arrays of three numbers");
     }
 
-    return Point(data[0].get<double>(), data[1].get<double>(), data[2].get<double>());
+    return Vector3D(data[0].get<double>(), data[1].get<double>(), data[2].get<double>());
 }
 }
 
@@ -41,21 +41,21 @@ bool LineAction::checkingLineAction(const json &request)
 
     const int op = request[1].get<int>();
     const int start_point_index = op == 0 ? 2 : 3;
-    const Point start_point = parsePoint(request[start_point_index]);
-    const Point end_point = parsePoint(request[start_point_index + 1]);
+    const Vector3D start_point = parseVector3D(request[start_point_index]);
+    const Vector3D end_point = parseVector3D(request[start_point_index + 1]);
 
-    if (!plane->is_point_on_plane(start_point.get_vector().get_x(),
-                                  start_point.get_vector().get_y(),
-                                  start_point.get_vector().get_z()) ||
-        !plane->is_point_on_plane(end_point.get_vector().get_x(),
-                                  end_point.get_vector().get_y(),
-                                  end_point.get_vector().get_z())) {
+    if (!plane->is_point_on_plane(start_point.get_x(),
+                                  start_point.get_y(),
+                                  start_point.get_z()) ||
+        !plane->is_point_on_plane(end_point.get_x(),
+                                  end_point.get_y(),
+                                  end_point.get_z())) {
         return false;
     }
 
-    const double dx = end_point.get_vector().get_x() - start_point.get_vector().get_x();
-    const double dy = end_point.get_vector().get_y() - start_point.get_vector().get_y();
-    const double dz = end_point.get_vector().get_z() - start_point.get_vector().get_z();
+    const double dx = end_point.get_x() - start_point.get_x();
+    const double dy = end_point.get_y() - start_point.get_y();
+    const double dz = end_point.get_z() - start_point.get_z();
     if (std::sqrt(dx * dx + dy * dy + dz * dz) <= 1e-10) {
         throw std::invalid_argument("Line endpoints must be different");
     }
@@ -81,8 +81,8 @@ json LineAction::execute(const json &data)
             throw std::invalid_argument("Line endpoints must be on the active Plane");
         }
 
-        const Point start_point = parsePoint(data[2]);
-        const Point end_point = parsePoint(data[3]);
+        const Vector3D start_point = parseVector3D(data[2]);
+        const Vector3D end_point = parseVector3D(data[3]);
         line = plane->add_line(start_point, end_point);
         line->set_parent(plane);
 
@@ -105,11 +105,11 @@ json LineAction::execute(const json &data)
             throw std::invalid_argument("Line endpoints must be on the active Plane");
         }
 
-        const Point start_point = parsePoint(data[3]);
-        const Point end_point = parsePoint(data[4]);
-        line->update(start_point.get_vector().get_x(), start_point.get_vector().get_y(),
-                     start_point.get_vector().get_z(), end_point.get_vector().get_x(),
-                     end_point.get_vector().get_y(), end_point.get_vector().get_z());
+        const Vector3D start_point = parseVector3D(data[3]);
+        const Vector3D end_point = parseVector3D(data[4]);
+        line->update(start_point.get_x(), start_point.get_y(),
+                     start_point.get_z(), end_point.get_x(),
+                     end_point.get_y(), end_point.get_z());
 
         json response = {{"result", "Line updated successfully"}};
         response.update(getLineState());

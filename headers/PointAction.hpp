@@ -15,14 +15,14 @@ class Plane;
 
 class PointAction : public Action{
 private:
-    Point* point = nullptr;
-    Plane* plane = nullptr;
+    Plane* plane;
+    Point* point;
 
     json getPointState() const;
     bool checkingPointAction(const json& request, Plane* plane = nullptr);
 
 public:
-    explicit PointAction(Point* point);
-    explicit PointAction(Plane* plane, Point* point = nullptr);
+    explicit PointAction(Point* point = nullptr);
+    explicit PointAction(Plane* plane = nullptr, Point* point = nullptr);
     json execute(const json& data) override;
 };

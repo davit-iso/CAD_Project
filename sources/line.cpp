@@ -7,6 +7,10 @@ Line::Line(const Point& p1, const Point& p2) : m_p1{p1}, m_p2{p2} {
     m_id = id++;
 }
 
+Line::Line(const Vector3D& p1, const Vector3D& p2) : m_p1{p1}, m_p2{p2} {
+    m_id = id++;
+}
+
 double Line::get_lenght() {
     double d1 = m_p1.get_vector().get_x() - m_p2.get_vector().get_x();
     double d2 = m_p1.get_vector().get_y() - m_p2.get_vector().get_y();
