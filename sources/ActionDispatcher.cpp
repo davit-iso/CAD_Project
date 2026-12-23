@@ -47,7 +47,9 @@ json ActionDispatcher::dispatch(const json& request) {
             else if(request[1].get<int>() == 2 &&
                 (request.size() != 3 || manager.get_active_plane())) {
                 throw std::invalid_argument("Wrong input for Selecting Plane, read readme again, please!");
-            } 
+            } else if((request[1].get<int>() > 2) || (request[1].get<int>() < 0)) {
+                throw std::invalid_argument("Unknown Plane operation!");
+            }
             response["result"] = PlaneAction(&(this->manager)).execute(request);
         }
         else if(request[0].get<int>() == 1) {
@@ -66,6 +68,8 @@ json ActionDispatcher::dispatch(const json& request) {
                 }
             } else if(request[1].get<int>() == 1) {
                 throw std::logic_error("Point update request must contain 4 elements!");
+            } else if((request[1].get<int>() > 1) || (request[1].get<int>() < 0)) {
+                throw std::invalid_argument("Unknown Point operation!");
             }
             response["result"] = PointAction(this->manager.get_active_plane(), tmp).execute(request);
         }
@@ -84,6 +88,8 @@ json ActionDispatcher::dispatch(const json& request) {
                 }
             } else if(request[1].get<int>() == 1) {
                 throw std::logic_error("Line update request must contain 5 elements!");
+            } else if((request[1].get<int>() > 1) || (request[1].get<int>() < 0)) {
+                throw std::invalid_argument("Unknown Line operation!");
             }
             response["result"] = LineAction(this->manager.get_active_plane()).execute(request);
         }
@@ -106,6 +112,8 @@ json ActionDispatcher::dispatch(const json& request) {
             }   
             else if(request[1].get<int>() == 1) {
                 throw std::logic_error("Circle update request must contain 6 elements!");
+            } else if((request[1].get<int>() > 1) || (request[1].get<int>() < 0)) {
+                throw std::invalid_argument("Unknown Circle operation!");
             }
             response["result"] = CircleAction(this->manager.get_active_plane()).execute(request);
         }

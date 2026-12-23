@@ -44,3 +44,4 @@ TEST(LineTestUpdate, t1) {
     EXPECT_TRUE(l.get_p2().get_vector().get_y() == 5);
     EXPECT_TRUE(l.get_p2().get_vector().get_z() == 5);
 }
+

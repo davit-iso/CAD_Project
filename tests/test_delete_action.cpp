@@ -23,8 +23,7 @@ TEST(DeleteAction, RemovesPointLineAndCircleFromActivePlane) {
 }
 
 TEST(DeleteAction, RejectsMalformedDeleteRequests) {
-    Plane plane(Point(0, 0, 0), 100,
-                Vector3D(1, 0, 0), Vector3D(0, 1, 0), Vector3D(0, 0, 1));
+    Plane plane(Point(0, 0, 0), 100, Vector3D(1, 0, 0), Vector3D(0, 1, 0), Vector3D(0, 0, 1));
     DeleteAction action(&plane);
 
     EXPECT_THROW(action.execute({4, {}}), std::invalid_argument);

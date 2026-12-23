@@ -131,7 +131,7 @@ json PlaneAction::execute(const json& data) {
         if(manager->get_active_plane()){
             throw std::logic_error("Error while saving the plane!");
         }
-        return response = {"The Plane saved successfully"};
+        return response = "The Plane saved successfully";
     }
 
     else if(data[1] == 2 && data[2].is_number()) {
