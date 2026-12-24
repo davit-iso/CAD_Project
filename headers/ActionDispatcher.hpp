@@ -13,9 +13,7 @@
 class ActionDispatcher{
 private:
     Manager& manager;
-
 public:
     explicit ActionDispatcher(Manager& manager);
-
     json dispatch(const json& request);
 };

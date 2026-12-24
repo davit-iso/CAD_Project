@@ -231,7 +231,7 @@ The HTML report can be opened directly in a browser.
 **********************************************************
 
 About program
-With our program you can create simple geometrical objects like Point, Line and Circle on a Plane.
+With our program you can create simple geometrical objects like Point, Line and Circle on a Plane. After creation we can extrude it if our geometrical object is contour.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Rule 1 - At first you must create a Plane and after that you will be able to create objects on a Plane.
@@ -643,6 +643,37 @@ Delete elements examples
 2.Deleting Planes
 [5, [plane_id_1, plane_id_2, ...]]
 
+5 - Plane Deletion Action [0] 
+[plane_id_1, plane_id_2, ...] - Planes' ID [1]
+
+
+
+--------------------------------------------------------------------------------------------------------
+------------------------------------------EXTRUDE ACTION------------------------------------------------
+--------------------------------------------------------------------------------------------------------
+
+Extrude Action for extruding and it takes an array like this`
+[6, depth, normal, [id_1, id_2, ...]]
+
+6 - ExtrudeAction
+depth - unsigned int, that must be > 1e-10 [0]
+normal - Vector3D, that must be co-directed or counter-directed to plane's normal [1]
+[id_1, id_2, ...] - array of objects' id, by which we want to extrude [2]
+
+1. Before ExtrudeAction we must select the Plane, where we want to do extraction. 
+2. We send the contour IDs with action.
+3. The all ids must belong to the Active Plane(the Plane, that we selected before).
+4. All ids' objects must form a contour.
+5. If we send Circle for contour, we must send just 1 Circle in array(in this case we doesn't consider background objects).
+6. If we send Lines, we must send just Lines(no Point, no Circle). The one Line's start point must correspond another one's end point. There should be no lines apart from the contour, that 
+ -seperate contour
+ -intersect contour
+ -lay on another Line of contour
+ -start from another Line of contour
+ -inside of contour
+ -outside of contour
+7. The Lines of contour doesn't intersect with each other.
+
 
 ---------------------------------------------------------------------------
 HINTS
@@ -658,6 +689,8 @@ HINTS
 2. [ , second_index , ...] - every time, when you use Point, Line and Circle Actions, second index when 
 0 - Creation
 1 - Update
+
+
 
 
 ------------------

@@ -2,7 +2,7 @@
 
 #include "Action.hpp"
 #include "Plane.hpp"
-#include "PointJson.hpp"
+//#include "PointJson.hpp"
 
 #include <nlohmann/json.hpp>
 #include "Manager.hpp"

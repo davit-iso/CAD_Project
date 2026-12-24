@@ -123,6 +123,12 @@ json ActionDispatcher::dispatch(const json& request) {
             }
             response["result"] = DeleteAction(manager.get_active_plane(), &manager).execute(request);
         } 
+        else if(request[0].get<int>() == 6) {
+            if(request.size() != 4 || (request[1].get<double>() < 1e-10) || !request[3].is_array()) {
+                throw std::invalid_argument("Wrong input for Extrude Action!");
+            }
+            response["result"] = ExtrudeAction(&manager).execute(request);
+        }
         else {
             throw std::invalid_argument(
                 "Unknown action: " + std::to_string(request[0].get<int>())
